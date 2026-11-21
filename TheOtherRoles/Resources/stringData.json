@@ -246,6 +246,18 @@
         "0": "Submerged Exclusive Preset",
         "13": "Submerged专属预设"
     },
+    "unitMeters": {
+        "0": "{0}m",
+        "13": "{0} 米"
+    },
+    "unitSeconds": {
+        "0": "{0}s",
+        "13": "{0} 秒"
+    },
+    "unitTimes": {
+        "0": "{0}x",
+        "13": "{0} 倍"
+    },
     "activateRoles": {
         "0": "Enable Mod Roles and Block Vanilla Roles",
         "13": "启用模组职业并禁用原版职业"
@@ -1139,6 +1151,18 @@
         "0": "Camo Duration",
         "13": "隐蔽状态持续时间"
     },
+    "vampireCanRecruit": {
+        "0": "Vampire Can Recruit Thrall",
+        "13": "吸血鬼可招募眷属"
+    },
+    "vampireRecruitCooldown": {
+        "0": "Recruit Thrall Cooldown",
+        "13": "招募冷却时间"
+    },
+    "vampireRecruitRange": {
+        "0": "Recruit Thrall Range",
+        "13": "招募距离"
+    },
     "vampireKillDelay": {
         "0": "Vampire Kill Delay",
         "13": "从吸血到击杀所需时间"
@@ -1324,8 +1348,8 @@
         "13": "驱逐女巫可拯救被诅咒者"
     },
     "witchSpellRangeExtension": {
-        "0": "Spelling Extension",
-        "13": "下咒距离延长"
+        "0": "Spelling Range Bonus",
+        "13": "下咒距离加成"
     },
     "ninjaCooldown": {
         "0": "Ninja Mark Cooldown",
@@ -1451,8 +1475,8 @@
         "13": "陷阱击杀声音传播范围"
     },
     "evilTrapperPlaceSoundRange": {
-        "0": "Trap Placec Sound Range",
-        "13": "陷阱放置声音传播范围 "
+        "0": "Trap Place Sound Range",
+        "13": "陷阱放置声音传播范围"
     },
     "gamblerMinCooldown": {
         "0": "Kill Cooldown on Success",
@@ -2045,6 +2069,10 @@
         "0": "Jackal and Sidekick See Vents Highlighted",
         "13": "豺狼/跟班可见工程师管道高光"
     },
+    "engineerHighlightForTeamNeutral": {
+        "0": "Neutral Teams See Vents Highlighted",
+        "13": "中立阵营可见工程师管道高光"
+    },
     "privateInvestigatorSeeColor": {
         "0": "Can See Target Player Color",
         "13": "可见技能触发时对方具体颜色"
@@ -2098,7 +2126,8 @@
         "13": "警长/捕快可以互相确认"
     },
     "deputyHandcuffsRangeExtension": {
-        "13": "上铐距离延长"
+        "0": "Handcuff Range Bonus",
+        "13": "上铐距离加成"
     },
     "deputyGetsPromoted": {
         "0": "Deputy Gets Promoted to Sheriff",
@@ -2943,10 +2972,6 @@
     "oracleCanNotGuessConfess": {
         "0": "Confess Cannot Be Guessed",
         "13": "保护信徒不会被猜测"
-    },
-    "engineerHighlightForTeamNeutral": {
-        "0": "Neutral Teams See Vents Highlighted",
-        "13": "中立阵营可见工程师管道高光"
     },
     "TouTitle": {
         "0": "<color=#ff351f>TheOtherUs-Edited</color>",

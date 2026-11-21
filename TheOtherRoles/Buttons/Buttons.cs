@@ -564,7 +564,7 @@ internal static class HudManagerStartPatch
             },
             () =>
             {
-                Sheriff.currentTarget = SetTarget(distances: Sheriff.handcuffRangeExtension);
+                Sheriff.currentTarget = SetTarget(distances: Sheriff.handcuffRangeExtension - 1f);
                 SetPlayerOutline(Sheriff.currentTarget, Sheriff.color);
 
                 deputyHandcuffButton.showTargetNameOnButton(Sheriff.currentTarget);
@@ -1466,7 +1466,7 @@ internal static class HudManagerStartPatch
             () =>
             {
                 if (!Vampire.canRecruit) return;
-                var target = SetTarget(distances: Vampire.recruitRange);
+                var target = SetTarget(distances: Vampire.recruitRange - 1f);
                 if (target == null) return;
                 if (target.IsImpostor() || target == Vampire.Thrall) return;
                 if (Vampire.Thrall != null) return;
@@ -3481,7 +3481,7 @@ internal static class HudManagerStartPatch
                     if (Spy.spy != null && !Witch.canSpellAnyone) untargetables.Add(Spy.spy);
                 }
 
-                Witch.currentTarget = SetTarget(untargetables, !Witch.canSpellAnyone, distances: Witch.spellRangeExtension);
+                Witch.currentTarget = SetTarget(untargetables, !Witch.canSpellAnyone, distances: Witch.spellRangeExtension - 1f);
                 SetPlayerOutline(Witch.currentTarget, Witch.color);
 
                 witchSpellButton.showTargetNameOnButton(Witch.currentTarget);

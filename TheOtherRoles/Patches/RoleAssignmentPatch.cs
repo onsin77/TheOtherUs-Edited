@@ -858,7 +858,7 @@ internal class RoleManagerSelectRolesPatch
 
         if (modifiers.Contains(RoleId.ProfessionalModifier))
         {
-            var LPlayerList = impPlayer.RemoveAll(x => x == Berserker.Player || x == Gambler.gambler || x == BountyHunter.bountyHunter);
+            var LPlayerList = impPlayer.RemoveAll(x => x == Berserker.Player || x == Gambler.gambler || x == EvilTrapper.evilTrapper || x == BountyHunter.bountyHunter);
             playerId = setModifierToRandomPlayer((byte)RoleId.ProfessionalModifier, impPlayer);
             impPlayer.RemoveAll(x => x.PlayerId == playerId);
             playerList.RemoveAll(x => x.PlayerId == playerId);

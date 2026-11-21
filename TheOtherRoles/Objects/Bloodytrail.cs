@@ -18,7 +18,6 @@ internal class Bloodytrail
         var position = new Vector3(pos.x, pos.y, (pos.y / 1000) + 0.001f);
         blood.AddSubmergedComponent(SubmergedCompatibility.Classes.ElevatorMover);
         blood.transform.position = position;
-        blood.transform.localPosition = position;
         blood.transform.SetParent(killer.transform.parent);
 
         blood.transform.Rotate(0.0f, 0.0f, URandom.Range(0.0f, 360.0f));

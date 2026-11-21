@@ -17,9 +17,7 @@ public class Silhouette : CustomObjectBase<Silhouette>
         }
         this.visibleForEveryOne = visibleForEveryOne;
         GameObject.name = "Silhouette " + Id;
-        Vector3 position = new Vector3(p.x, p.y, p.z);
-        GameObject.transform.position = position;
-        GameObject.transform.localPosition = position;
+        GameObject.transform.position = new Vector3(p.x, p.y, p.z);
 
         Renderer.sprite = SilhouetteSprite;
 

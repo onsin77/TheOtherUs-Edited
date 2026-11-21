@@ -36,8 +36,8 @@ public static class EvilTrapper
         extensionTime = CustomOptionHolder.evilTrapperExtensionTime.GetFloat();
         killTimer = CustomOptionHolder.evilTrapperKillTimer.GetFloat();
         cooldown = CustomOptionHolder.evilTrapperCooldown.GetFloat();
-        killSoundRange = CustomOptionHolder.evilTrapperKillSoundRange.GetFloat() / 10;
-        placeSoundRange = CustomOptionHolder.evilTrapperPlaceSoundRange.GetFloat() / 10;
+        killSoundRange = CustomOptionHolder.evilTrapperKillSoundRange.GetFloat();
+        placeSoundRange = CustomOptionHolder.evilTrapperPlaceSoundRange.GetFloat();
         friendlyFire = CustomOptionHolder.evilTrapperFriendlyFire.GetBool();
         trapRange = CustomOptionHolder.evilTrapperTrapRange.GetFloat();
     }

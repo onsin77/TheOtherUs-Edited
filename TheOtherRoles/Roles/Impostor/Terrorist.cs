@@ -22,8 +22,8 @@ public static class Terrorist
         selfExplosion = !CustomOptionHolder.terroristMode.GetBool();
 
         destructionTime = CustomOptionHolder.terroristBombDestructionTime.GetFloat();
-        destructionRange = CustomOptionHolder.terroristBombDestructionRange.GetFloat() / 10;
-        soundRange = CustomOptionHolder.terroristBombSoundRange.GetFloat() / 10;
+        destructionRange = CustomOptionHolder.terroristBombDestructionRange.GetFloat();
+        soundRange = CustomOptionHolder.terroristBombSoundRange.GetFloat();
         defuseDuration = CustomOptionHolder.terroristDefuseDuration.GetFloat();
         bombCooldown = CustomOptionHolder.terroristBombCooldown.GetFloat();
         canDefuse = CustomOptionHolder.terroristBombCanDefuse.GetBool();

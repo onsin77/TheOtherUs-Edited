@@ -14,7 +14,6 @@ public class Portal
 
     public static List<tpLogEntry> teleportedPlayers;
     private readonly SpriteRenderer animationFgRenderer;
-    private readonly SpriteRenderer portalRenderer;
 
     public GameObject portalFgAnimationGameObject;
     public GameObject portalGameObject;
@@ -29,8 +28,7 @@ public class Portal
         // Create the portal            
         portalGameObject.transform.position = position;
         portalGameObject.AddSubmergedComponent(SubmergedCompatibility.Classes.ElevatorMover);
-        portalRenderer = portalGameObject.AddComponent<SpriteRenderer>();
-        portalRenderer.sprite = portalSprite;
+        portalGameObject.AddComponent<SpriteRenderer>().sprite = portalSprite;
 
         var fgPosition = new Vector3(0, 0, -1f);
         portalFgAnimationGameObject = new GameObject("PortalAnimationFG");

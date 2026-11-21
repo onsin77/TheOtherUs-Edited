@@ -21,7 +21,6 @@ public enum CustomOptionType
     Modifier,
     GhostRole,
     //Advanced,
-
     // GameMode
 }
 
@@ -35,6 +34,7 @@ public class CustomOption
     public int DefaultSelection;
     public ConfigEntry<int> Entry;
 
+    public string Format;
     public int Id;
     public bool IsHeader;
     public string Name;
@@ -52,10 +52,12 @@ public class CustomOption
     // Option creation
 
     public CustomOption(int id, CustomOptionType type, string name, object[] selections, object defaultValue,
-        CustomOption parent, bool isHeader, Func<bool> isHidden = null, Action<CustomOption> onChange = null)
+        CustomOption parent, bool isHeader, Func<bool> isHidden = null, Action<CustomOption> onChange = null,
+        string format = "")
     {
         Id = id;
         Name = name;
+        Format = format;
         Selections = selections;
         var index = Array.IndexOf(selections, defaultValue);
         DefaultSelection = index >= 0 ? index : 0;
@@ -76,31 +78,35 @@ public class CustomOption
     }
 
     public static CustomOption Create(int id, CustomOptionType type, string name, string[] selections,
-        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null)
+        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null,
+        string format = "")
     {
-        return new CustomOption(id, type, name, selections, "", parent, isHeader, isHidden, onChange);
+        return new CustomOption(id, type, name, selections, "", parent, isHeader, isHidden, onChange, format);
     }
 
     public static CustomOption Create(int id, CustomOptionType type, string name, string[] selections, int defaultIndex,
-        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null)
+        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null,
+        string format = "")
     {
-        return new CustomOption(id, type, name, selections, selections[defaultIndex], parent, isHeader, isHidden, onChange);
+        return new CustomOption(id, type, name, selections, selections[defaultIndex], parent, isHeader, isHidden, onChange, format);
     }
 
     public static CustomOption Create(int id, CustomOptionType type, string name, float defaultValue, float min,
-        float max, float step, CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null)
+        float max, float step, CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null,
+        string format = "")
     {
         List<object> selections = new();
         for (var s = min; s <= max; s += step) selections.Add(s);
-        return new CustomOption(id, type, name, selections.ToArray(), defaultValue, parent, isHeader, isHidden, onChange);
+        return new CustomOption(id, type, name, selections.ToArray(), defaultValue, parent, isHeader, isHidden, onChange, format);
     }
 
     public static CustomOption Create(int id, CustomOptionType type, string name, bool defaultValue,
-        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null)
+        CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null, Action<CustomOption> onChange = null,
+        string format = "")
     {
         string[] selections = name.Contains("Options") ? ["ExpandOptions", "CollapseOptions"] : ["optionOff", "optionOn"];
         var defaultSelection = defaultValue ? selections[1] : selections[0];
-        return new CustomOption(id, type, name, selections, defaultSelection, parent, isHeader, isHidden, onChange);
+        return new CustomOption(id, type, name, selections, defaultSelection, parent, isHeader, isHidden, onChange, format);
     }
 
     // Static behaviour
@@ -256,6 +262,7 @@ public class CustomOption
     {
         var selObj = Selections[Selection];
         var sel = selObj is float f ? Math.Round(f, 2).ToString("0.##", CultureInfo.InvariantCulture) : selObj.ToString();
+        if (!string.IsNullOrEmpty(Format)) return string.Format(Format.Translate(), sel);
         return sel switch
         {
             "optionOn" => "<color=#FFFF00FF>" + sel.Translate() + "</color>",

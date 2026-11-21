@@ -7,9 +7,7 @@ internal class NinjaTrace : CustomObjectBase<NinjaTrace>
     public NinjaTrace(Vector3 p, float duration = 1f)
     {
         GameObject.name = "NinjaTrace " + Id;
-        var position = new Vector3(p.x, p.y, p.z + 0.001f);
-        GameObject.transform.position = position;
-        GameObject.transform.localPosition = position;
+        GameObject.transform.position = new Vector3(p.x, p.y, p.z + 0.001f);
 
         Renderer.sprite = new ResourceSprite("NinjaTraceW.png", 225f);
 

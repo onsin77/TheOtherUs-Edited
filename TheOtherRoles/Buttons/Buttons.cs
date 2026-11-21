@@ -3833,7 +3833,7 @@ internal static class HudManagerStartPatch
             () =>
             {
 
-                if (!Bomb.AllObjects.OfType<Bomb>().Any() || Terrorist.selfExplosion)
+                if (!Terrorist.canDefuse || Terrorist.selfExplosion || !Bomb.AllObjects.OfType<Bomb>().Any())
                 {
                     Bomb.TargetBomb = null;
                     return false;
@@ -4789,7 +4789,7 @@ internal static class HudManagerStartPatch
             () =>
             {
                 marionetteButton.Timer = marionetteButton.MaxTimer;
-                if (!Decoy.DecoyPermanent) Marionette.SetMarionetteMode(0);
+                if (Marionette.decoy is not { Permanent: true }) Marionette.SetMarionetteMode(0);
             },
             Marionette.decoyButtonSprite,
             __instance,
@@ -4820,11 +4820,11 @@ internal static class HudManagerStartPatch
             },
             () =>
             {
-                if (marionetteCameraButton.ButtonTitle != null && Marionette.decoy != null)
+                if (marionetteCameraButton.ButtonTitle != null && Marionette.decoy is { } titleDecoy)
                 {
-                    marionetteCameraButton.ButtonTitle.text = Decoy.DecoyPermanent
-                    ? $"持续存在{(Decoy.ResetPlaceAfterMeeting ? "|会议重置" : "")}"
-                    : (Decoy.DecoyDuration - Marionette.decoy.elapsedTime).ToString("00");
+                    marionetteCameraButton.ButtonTitle.text = titleDecoy.Permanent
+                    ? $"持续存在{(titleDecoy.ResetPlaceAfterMeeting ? "|会议重置" : "")}"
+                    : (titleDecoy.Duration - titleDecoy.elapsedTime).ToString("00");
                 }
 
                 return PlayerControl.LocalPlayer.CanMove || HudManager.Instance.PlayerCam.Target != PlayerControl.LocalPlayer;

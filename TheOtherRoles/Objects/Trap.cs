@@ -4,10 +4,9 @@ public class Trap : NetworkCustomObject
 {
     static Trap()
     {
-        Register<Trap>((pos, payload) => new Trap(PlayerById(payload[0]), pos));
+        Register<Trap>((pos, payload) => OwnerFrom(payload) is { } owner ? new Trap(owner, pos) : null);
     }
 
-    public PlayerControl trapper;
     public List<PlayerControl> trapped = new();
 
     private static Sprite trapSprite = new ResourceSprite("Trapper_Trap_Ingame.png", 300);
@@ -18,17 +17,16 @@ public class Trap : NetworkCustomObject
     private int usedCount;
     private string room;
 
-    public Trap(PlayerControl player, Vector3 pos)
+    public Trap(PlayerControl player, Vector3 pos) : base(player)
     {
         GameObject.layer = 11;
         GameObject.name = "Trap " + Id;
-        var position = new Vector3(pos.x, pos.y, pos.y + 0.001f);
+        var position = new Vector3(pos.x, pos.y, (pos.y / 1000f) + 0.001f);
         GameObject.transform.position = position;
         neededCount = Trapper.trapCountToReveal;
 
         Renderer.sprite = trapSprite;
         Renderer.color = Color.white * new Vector4(1, 1, 1, 0.5f);
-        trapper = player;
         arrow.Update(position);
         arrow.arrow.SetActive(false);
         GameObject.SetActive(false);
@@ -63,23 +61,20 @@ public class Trap : NetworkCustomObject
         }
     }
 
-    public static void ClearAllTraps(PlayerControl trapper, bool active)
-    {
-        var traps = AllObjects.OfType<Trap>().Where(x => x.trapper == trapper && (active || !x.revealed));
-        foreach (var t in traps)
-        {
-            t?.Destroy();
-        }
-    }
-
     public static void triggerTrap(byte targetId, ushort trapId)
     {
         var t = Find<Trap>(trapId);
         var target = PlayerById(targetId);
-        if (Trapper.trapper == null || t == null || t.trapped.Contains(target) || target == null) return;
+        if (t == null || target == null || t.trapped.Contains(target)) return;
+
+        t.triggerable = false;
+        if (Trapper.trapper == null)
+        {
+            t.Destroy();
+            return;
+        }
 
         t.usedCount++;
-        t.triggerable = false;
         if (targetId == PlayerControl.LocalPlayer.PlayerId || targetId == Trapper.trapper?.PlayerId)
         {
             SoundEffectsManager.play("trapperTrap");
@@ -87,7 +82,7 @@ public class Trap : NetworkCustomObject
 
         target.moveable = false;
         target.NetTransform.Halt();
-        if (PlayerControl.LocalPlayer.PlayerId == t.trapper?.PlayerId) t.arrow.arrow.SetActive(true);
+        if (PlayerControl.LocalPlayer.PlayerId == t.Owner?.PlayerId) t.arrow.arrow.SetActive(true);
 
         _ = new LateTask(() =>
         {
@@ -100,7 +95,7 @@ public class Trap : NetworkCustomObject
 
         if (t.usedCount == t.neededCount) t.revealed = true;
 
-        if (t.revealed && (PlayerControl.LocalPlayer == t.trapper || CanSeeGhostInfo))
+        if (t.revealed && Trapper.trapper != null && (PlayerControl.LocalPlayer == t.Owner || CanSeeGhostInfo))
         {
             var message = $"陷阱 {t.room} 日志: \n";
             t.trapped = t.trapped.OrderBy(x => rnd.Next()).ToList();
@@ -121,7 +116,7 @@ public class Trap : NetworkCustomObject
         var player = PlayerControl.LocalPlayer;
         if (arrow.arrow.active) arrow.Update();
 
-        var canSee = CanSeeGhostInfo || player == trapper || trapped.Any(x => x.PlayerId == player.PlayerId);
+        var canSee = CanSeeGhostInfo || player == Owner || trapped.Any(x => x.PlayerId == player.PlayerId);
         GameObject.SetActive(canSee);
 
         if (revealed || !triggerable || trapped.Any(x => x.PlayerId == player.PlayerId)) return;
@@ -130,7 +125,7 @@ public class Trap : NetworkCustomObject
         var distance = Vector2.Distance(GameObject.transform.position, player.GetTruePosition());
         if (distance < 0.6f)
         {
-            if (!revealed && player.PlayerId != trapper.PlayerId && player.IsAlive())
+            if (!revealed && player.PlayerId != Owner?.PlayerId && player.IsAlive())
             {
                 var writer = StartRPC(CustomRPC.TriggerTrap);
                 writer.Write(player.PlayerId);

@@ -7,7 +7,7 @@ public class JackInTheBox : NetworkCustomObject
 {
     static JackInTheBox()
     {
-        Register<JackInTheBox>((pos, payload) => new JackInTheBox(PlayerById(payload[0]), pos));
+        Register<JackInTheBox>((pos, payload) => OwnerFrom(payload) is { } owner ? new JackInTheBox(owner, pos) : null);
     }
 
     public static readonly int JackInTheBoxLimit = 3;
@@ -17,12 +17,10 @@ public class JackInTheBox : NetworkCustomObject
     private readonly SpriteRenderer ventRenderer;
     public readonly Vent vent;
 
-    public JackInTheBox(PlayerControl player, Vector3 pos)
+    public JackInTheBox(PlayerControl player, Vector3 pos) : base(player)
     {
         GameObject.layer = 11;
         GameObject.name = "JackInTheBoxVent_" + Id;
-        // Add collider offset that DoMove moves the player up at a valid position
-        pos += (Vector3)PlayerControl.LocalPlayer.Collider.offset;
         // Create the marker
         GameObject.transform.position = pos;
         Renderer.sprite = getBoxAnimationSprite(0);
@@ -64,6 +62,12 @@ public class JackInTheBox : NetworkCustomObject
 
     public override void OnDestroy()
     {
+        // 构造时把自己挂进了全局通风口数组，销毁时必须摘掉，否则残留已销毁的 Il2Cpp 引用
+        if (vent != null && MapUtilities.CachedShipStatus != null)
+        {
+            MapUtilities.CachedShipStatus.AllVents = MapUtilities.CachedShipStatus.AllVents
+                .Where(x => x != null && x != vent).ToArray();
+        }
         vent?.Destroy();
         base.OnDestroy();
     }

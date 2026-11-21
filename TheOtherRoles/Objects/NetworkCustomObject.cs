@@ -22,16 +22,17 @@ public abstract class NetworkCustomObject : CustomObjectBase<NetworkCustomObject
 
     public ushort NetworkId { get; internal set; }
 
+    protected NetworkCustomObject(PlayerControl owner) : base(owner) { }
+
+    public bool IsDecider => Owner is { Data.Disconnected: false } ? Owner.AmOwner : AmongUsClient.Instance.AmHost;
+
     public delegate NetworkCustomObject Factory(Vector3 position, byte[] payload);
 
     private static readonly Dictionary<string, Factory> factories = new();
     private static ushort nextNetworkId = 1;
 
-    public override void OnDestroy()
-    {
-        base.OnDestroy();
-        if (InGame && NetworkId != 0) NetworkDespawn(this);
-    }
+    protected static PlayerControl OwnerFrom(byte[] payload)
+        => payload is { Length: > 0 } ? PlayerById(payload[0]) : null;
 
     public static NetworkCustomObject Find(ushort networkId)
         => networkId == 0 ? null : AllObjects.FirstOrDefault(obj => obj.NetworkId == networkId);
@@ -64,26 +65,18 @@ public abstract class NetworkCustomObject : CustomObjectBase<NetworkCustomObject
         HandleSpawn(typeName, obj.NetworkId, position, payload);
     }
 
-    // 仅 host 可调用
-    public static void NetworkDespawn(NetworkCustomObject obj)
-    {
-        if (!AmongUsClient.Instance.AmHost || obj == null) return;
-        var writer = StartRPC(CustomRPC.NetworkObjectDespawn);
-        writer.Write(obj.NetworkId);
-        writer.EndRPC();
-        HandleDespawn(obj.NetworkId);
-    }
-
     public static void HandleSpawn(string typeName, ushort networkId, Vector3 position, byte[] payload)
     {
         if (Find(networkId) != null || !factories.TryGetValue(typeName, out var factory)) return;
-        var obj = factory(position, payload);
-        obj.NetworkId = networkId;
-    }
-
-    public static void HandleDespawn(ushort networkId)
-    {
-        Find(networkId)?.Destroy();
+        try
+        {
+            var obj = factory(position, payload);
+            if (obj != null) obj.NetworkId = networkId;
+        }
+        catch (Exception e)
+        {
+            Error($"Rebuild {typeName} #{networkId} failed: {e}", "NetworkCustomObject");
+        }
     }
 
     private static ushort AllocateNetworkId()

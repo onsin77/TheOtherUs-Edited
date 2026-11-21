@@ -404,10 +404,9 @@ internal class ExileControllerWrapUpPatch
 
         if (Specter.Player == PlayerControl.LocalPlayer) Specter.remember = true;
 
-        if ((Decoy.ResetPlaceAfterMeeting && Decoy.DecoyPermanent) || !Decoy.DecoyPermanent)
+        if (Marionette.decoy is { } meetingDecoy && (!meetingDecoy.Permanent || meetingDecoy.ResetPlaceAfterMeeting))
         {
-            Marionette.decoy?.Destroy();
-            Marionette.decoy = null;
+            meetingDecoy.Destroy();
         }
 
         Balancer.WrapUp(exiled == null ? null : exiled.Object);

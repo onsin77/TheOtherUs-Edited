@@ -3,16 +3,14 @@ namespace TheOtherRoles.Objects;
 public class DeadBodyReporter : CustomObjectBase<DeadBodyReporter>
 {
     public static Sprite BackgroundSprite = new ResourceSprite("BombBackground.png", 110f / 10f);
-    public PlayerControl Killer;
     public PlayerControl Target;
     public DeadBody DeadBody;
     //public GameObject Background;
     public bool Reported;
     public static float ReportDistance = 1.5f;
 
-    public DeadBodyReporter(PlayerControl player, DeadBody deadBody)
+    public DeadBodyReporter(PlayerControl player, DeadBody deadBody) : base(player)
     {
-        Killer = player;
         Target = PlayerById(deadBody.ParentId);
         DeadBody = deadBody;
         GameObject.name = "DeadBodyReporter " + Id;
@@ -34,10 +32,10 @@ public class DeadBodyReporter : CustomObjectBase<DeadBodyReporter>
             Professional.CanSeeBody.Impostors => PlayerControl.LocalPlayer.IsImpostor(),
             Professional.CanSeeBody.KillNeutral => PlayerControl.LocalPlayer.IsImpostor() || PlayerControl.LocalPlayer.IsKillerNeutral(),
             Professional.CanSeeBody.EvilNeutral => PlayerControl.LocalPlayer.IsImpostor() || PlayerControl.LocalPlayer.IsKillerNeutral() || PlayerControl.LocalPlayer.IsEvilNeutral(),
-            _ => Killer != null && Killer == PlayerControl.LocalPlayer,
+            _ => Owner != null && Owner == PlayerControl.LocalPlayer,
         };
 
-        if (Killer != null && Killer == PlayerControl.LocalPlayer)
+        if (Owner != null && Owner == PlayerControl.LocalPlayer)
         {
             localCanSeeBodies = true;
         }
@@ -65,10 +63,10 @@ public class DeadBodyReporter : CustomObjectBase<DeadBodyReporter>
             Professional.CanSeeBody.Impostors => PlayerControl.LocalPlayer.IsImpostor(),
             Professional.CanSeeBody.KillNeutral => PlayerControl.LocalPlayer.IsImpostor() || PlayerControl.LocalPlayer.IsKillerNeutral(),
             Professional.CanSeeBody.EvilNeutral => PlayerControl.LocalPlayer.IsImpostor() || PlayerControl.LocalPlayer.IsKillerNeutral() || PlayerControl.LocalPlayer.IsEvilNeutral(),
-            _ => Killer != null && Killer == PlayerControl.LocalPlayer,
+            _ => Owner != null && Owner == PlayerControl.LocalPlayer,
         };
 
-        if (Killer != null && Killer == PlayerControl.LocalPlayer)
+        if (Owner != null && Owner == PlayerControl.LocalPlayer)
         {
             skipAutoReport = true;
         }

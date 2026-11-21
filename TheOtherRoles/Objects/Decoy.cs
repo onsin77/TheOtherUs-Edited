@@ -6,30 +6,29 @@ public class Decoy : NetworkCustomObject
     {
         Register<Decoy>((pos, payload) =>
         {
-            var decoy = new Decoy(PlayerById(payload[0]), pos);
+            if (OwnerFrom(payload) is not { } owner) return null;
+            var decoy = new Decoy(owner, pos);
             Marionette.decoy = decoy;
             return decoy;
         });
     }
 
-    public PlayerControl Player;
     public float elapsedTime;
 
-    public static bool ResetPlaceAfterMeeting;
-    public static float DecoyDelayedDisplay;
-    public static bool DecoyPermanent;
-    public static float DecoyDuration;
+    public readonly bool Permanent;
+    public readonly bool ResetPlaceAfterMeeting;
+    public readonly float Duration;
+    private readonly float delayedDisplay;
 
     public static Sprite decoySprite = new ResourceSprite("Decoy.png", 150f);
 
-    public Decoy(PlayerControl player, Vector3 pos)
+    public Decoy(PlayerControl player, Vector3 pos) : base(player)
     {
+        Permanent = CustomOptionHolder.marionetteDecoyPermanent.GetBool();
         ResetPlaceAfterMeeting = CustomOptionHolder.marionetteResetPlaceAfterMeeting.GetBool();
-        DecoyDuration = CustomOptionHolder.marionetteDecoyDuration.GetFloat();
-        DecoyPermanent = CustomOptionHolder.marionetteDecoyPermanent.GetBool();
-        DecoyDelayedDisplay = CustomOptionHolder.marionetteDecoyDelayedDisplay.GetFloat();
+        Duration = CustomOptionHolder.marionetteDecoyDuration.GetFloat();
+        delayedDisplay = CustomOptionHolder.marionetteDecoyDelayedDisplay.GetFloat();
 
-        Player = player;
         GameObject.name = "Decoy " + Id;
         GameObject.SetActive(false);
         GameObject.transform.position = pos;
@@ -42,23 +41,21 @@ public class Decoy : NetworkCustomObject
             if (GameObject == null) return;
             IsActive = true;
             Renderer.color = Color.white;
-        }, DecoyDelayedDisplay);
+        }, delayedDisplay);
 
     }
 
     public override void OnDestroy()
     {
-        if (Player.AmOwner && !Marionette.MonitoringCanMove)
+        if (Marionette.decoy == this) Marionette.decoy = null;
+
+        if (Owner.AmOwner && !Marionette.MonitoringCanMove)
         {
             if (HudManager.Instance.PlayerCam == Behaviour)
             {
-                Player.moveable = true;
+                Owner.moveable = true;
             }
         }
-        Behaviour?.Destroy();
-        Renderer?.Destroy();
-        GameObject?.Destroy();
-        GameObject = null;
         base.OnDestroy();
     }
 
@@ -67,21 +64,17 @@ public class Decoy : NetworkCustomObject
         if (!InMeeting)
         {
             elapsedTime += Time.deltaTime;
-            if (!DecoyPermanent && elapsedTime >= DecoyDuration)
+            if (!Permanent && elapsedTime >= Duration)
             {
-                RPCProcedure.DecoyDestroy(Player, NetworkId);
+                RPCProcedure.DecoyDestroy(Owner, NetworkId);
                 return;
             }
         }
 
-        if (!DecoyPermanent && InMeeting)
+        if (InMeeting)
         {
-            RPCProcedure.DecoyDestroy(Player, NetworkId);
-            return;
-        }
-        else if (InMeeting)
-        {
-            GameObject.SetActive(false);
+            if (!Permanent) RPCProcedure.DecoyDestroy(Owner, NetworkId);
+            else GameObject.SetActive(false);
             return;
         }
 

@@ -2,15 +2,12 @@ namespace TheOtherRoles.Objects;
 
 public class GhostObject : CustomObjectBase<GhostObject>
 {
-    public PlayerControl Player;
     private float timer;
     private CircleCollider2D collider;
     public static Sprite GhostSprite = new ResourceSprite("Ghost.png", 160);
 
-    public GhostObject(PlayerControl player, Vector3 pos)
+    public GhostObject(PlayerControl player, Vector3 pos) : base(player)
     {
-        Player = player;
-
         GameObject.name = "GhostObject_" + Id;
         GameObject.transform.position = pos + new Vector3(0, 0, -1f);
         Renderer.gameObject.layer = CanSeeGhostInfo ? LayerExpansion.GetObjectsLayer() : LayerExpansion.GetDefaultLayer();
@@ -87,6 +84,6 @@ public class GhostObject : CustomObjectBase<GhostObject>
 
     public override void OnMeetingStart()
     {
-        this?.Destroy();
+        Destroy();
     }
 }

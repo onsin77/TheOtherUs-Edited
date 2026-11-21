@@ -25,12 +25,17 @@ public abstract class CustomObject : ICustomObject
     public bool IsActive { get; set; }
 
     public int Id { get; private set; }
+
+    public PlayerControl? Owner { get; protected set; }
     protected static int maxId;
     protected DateTime placedTime;
     private bool destroyed;
 
-    protected CustomObject()
+    protected CustomObject() : this(null) { }
+
+    protected CustomObject(PlayerControl? owner)
     {
+        Owner = owner;
         placedTime = DateTime.Now;
         Id = maxId++;
         GameObject = new GameObject("Custom Object " + Id);
@@ -61,9 +66,11 @@ public abstract class CustomObject : ICustomObject
             Renderer = null;
             Behaviour = null;
             _AllCustomObject.Remove(this);
+            RemoveFromTypedList();
         }
     }
 
+    protected virtual void RemoveFromTypedList() { }
     public virtual void OnMeetingStart() { }
     public virtual void OnMeetingEnd(MeetingHud __instance) { }
     public virtual void Update() { }
@@ -124,15 +131,19 @@ public abstract class CustomObjectBase<T> : CustomObject where T : CustomObjectB
         AllObjects.Add((T)this);
     }
 
-    public CustomObjectBase(string name) : base()
+    protected CustomObjectBase(PlayerControl owner) : base(owner)
     {
-        GameObject!.name = name;
         AllObjects.Add((T)this);
+    }
+
+    protected override void RemoveFromTypedList()
+    {
+        AllObjects.Remove((T)this);
+        base.RemoveFromTypedList();
     }
 
     public override void OnDestroy()
     {
-        AllObjects.Remove((T)this);
         base.OnDestroy();
     }
 }

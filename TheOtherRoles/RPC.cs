@@ -171,7 +171,6 @@ public enum CustomRPC : byte
     RecordEvent,
 
     NetworkObjectSpawn,
-    NetworkObjectDespawn,
 }
 
 public static class RPCProcedure
@@ -1677,7 +1676,7 @@ public static class RPCProcedure
 
     public static void PlaceDecoy(PlayerControl player, Vector3 pos)
     {
-        if (!AmongUsClient.Instance.AmHost) return;
+        if (player == null || !AmongUsClient.Instance.AmHost) return;
         var decoy = new Decoy(player, pos);
         Marionette.decoy = decoy;
         NetworkCustomObject.NetworkSpawn(decoy, [player.PlayerId]);
@@ -1685,14 +1684,14 @@ public static class RPCProcedure
 
     public static void DecoyDestroy(PlayerControl player, ushort? decoyId)
     {
-        var decoy = decoyId.HasValue ? Decoy.Find<Decoy>(decoyId.Value) : null;
-        decoy?.Destroy();
-        Marionette.decoy = null;
+        var decoy = decoyId.HasValue ? NetworkCustomObject.Find<Decoy>(decoyId.Value) : null;
+        if (decoy != null) decoy.Destroy();
+        else if (!decoyId.HasValue) Marionette.decoy = null;
     }
 
     public static void DecoySwap(PlayerControl player, ushort? decoyId, Vector3 playerPos, Vector3 decoyPos)
     {
-        var decoy = decoyId.HasValue ? Decoy.Find<Decoy>(decoyId.Value) : null;
+        var decoy = decoyId.HasValue ? NetworkCustomObject.Find<Decoy>(decoyId.Value) : null;
         if (decoy?.GameObject == null || decoy?.Renderer == null) return;
 
         bool playerFlip = player.cosmetics.FlipX;
@@ -2071,7 +2070,8 @@ public static class RPCProcedure
 
     public static void placeJackInTheBox(PlayerControl player, Vector3 pos)
     {
-        if (!AmongUsClient.Instance.AmHost) return;
+        if (player == null || !AmongUsClient.Instance.AmHost) return;
+        pos += (Vector3)player.Collider.offset;
         var box = new JackInTheBox(player, pos);
         NetworkCustomObject.NetworkSpawn(box, [player.PlayerId]);
     }
@@ -2280,7 +2280,7 @@ public static class RPCProcedure
 
     public static void placeBomb(PlayerControl player, Vector3 pos)
     {
-        if (!AmongUsClient.Instance.AmHost) return;
+        if (player == null || !AmongUsClient.Instance.AmHost) return;
         var bomb = new Bomb(player, pos);
         NetworkCustomObject.NetworkSpawn(bomb, [player.PlayerId]);
     }
@@ -2855,9 +2855,6 @@ internal class RPCHandlerPatch
                 break;
             case CustomRPC.NetworkObjectSpawn:
                 NetworkCustomObject.HandleSpawn(reader.ReadString(), reader.ReadUInt16(), reader.ReadVector3(), reader.ReadBytesAndSize());
-                break;
-            case CustomRPC.NetworkObjectDespawn:
-                NetworkCustomObject.HandleDespawn(reader.ReadUInt16());
                 break;
             case CustomRPC.GuesserMessage:
                 Guesser.seedGuessChat(reader.ReadPlayer(), reader.ReadPlayer(), reader.ReadByte(), false, reader.ReadString());

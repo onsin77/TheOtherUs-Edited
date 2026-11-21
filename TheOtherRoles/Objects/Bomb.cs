@@ -6,7 +6,7 @@ public class Bomb : NetworkCustomObject
 {
     static Bomb()
     {
-        Register<Bomb>((pos, payload) => new Bomb(PlayerById(payload[0]), pos));
+        Register<Bomb>((pos, payload) => OwnerFrom(payload) is { } owner ? new Bomb(owner, pos) : null);
     }
 
     public static Sprite defuseSprite = new ResourceSprite("Bomb_Button_Defuse.png");
@@ -17,12 +17,9 @@ public class Bomb : NetworkCustomObject
     public GameObject Background;
     public SpriteRenderer BackgroundRenderer;
 
-    public PlayerControl Player;
-
-    public Bomb(PlayerControl player, Vector3 pos)
+    public Bomb(PlayerControl player, Vector3 pos) : base(player)
     {
         IsActive = false;
-        Player = player;
 
         GameObject.name = "Bomb " + Id;
         GameObject.layer = 11;
@@ -56,12 +53,13 @@ public class Bomb : NetworkCustomObject
 
     private void ActivateBomb(Vector3 pos)
     {
+        if (GameObject == null || Behaviour == null) return;
+
         GameObject.SetActive(!Terrorist.selfExplosion);
         Background?.SetActive(!Terrorist.selfExplosion);
         IsActive = true;
 
         SoundEffectsManager.playAtPosition("bombFuseBurning", pos, Terrorist.destructionTime, Terrorist.soundRange, true);
-
         Behaviour.StartCoroutine(ExplosionCountdown().WrapToIl2Cpp());
     }
 
@@ -89,7 +87,6 @@ public class Bomb : NetworkCustomObject
         if (GameObject == null)
         {
             Destroy();
-            Error("Bomb or bomb GameObject is null.");
             return;
         }
 
@@ -99,24 +96,26 @@ public class Bomb : NetworkCustomObject
 
             SoundEffectsManager.playAtPosition("bombExplosion", position, maxDuration: 1.6f, range: Terrorist.soundRange);
 
-            if (!Terrorist.selfExplosion || !(Player == PlayerControl.LocalPlayer))
+            if (IsDecider)
             {
-                if (Player != null && PlayerControl.LocalPlayer.IsAlive())
+                foreach (var p in PlayerControl.AllPlayerControls.GetFastEnumerator())
                 {
-                    float distance = Vector2.Distance(position, PlayerControl.LocalPlayer.transform.position);
-                    if (distance <= Terrorist.destructionRange)
-                        RpcCustomMurderPlayer(Player, PlayerControl.LocalPlayer, false, false, CustomDeathReason.Bomb);
-                }
-            }
+                    if (!p.IsAlive()) continue;
 
-            if (Player.IsAlive() && Terrorist.selfExplosion && Player == PlayerControl.LocalPlayer)
-            {
-                RpcCustomMurderPlayer(Player, Player, false, true, CustomDeathReason.BombVictim);
+                    if (Terrorist.selfExplosion && p == Owner)
+                    {
+                        RpcCustomMurderPlayer(Owner, Owner, false, true, CustomDeathReason.BombVictim);
+                        continue;
+                    }
+
+                    if (Vector2.Distance(position, p.transform.position) <= Terrorist.destructionRange)
+                        RpcCustomMurderPlayer(Owner, p, false, false, CustomDeathReason.Bomb);
+                }
             }
         }
         catch (Exception e)
         {
-            Error($"Exception in Bomb explosion: {e}");
+            Error($"Bomb explode: {e}", "Bomb");
         }
         finally
         {
@@ -126,25 +125,32 @@ public class Bomb : NetworkCustomObject
 
     public override void OnDestroy()
     {
+        if (TargetBomb == this) TargetBomb = null;
+
         SoundEffectsManager.stop("bombFuseBurning");
-
-        if (Background != null)
-        {
-            Background.Destroy();
-            Background = null;
-        }
-
+        BackgroundRenderer = null;
+        if (Background != null) { Background.Destroy(); Background = null; }
         base.OnDestroy();
     }
 
     public override void OnMeetingStart()
     {
-        this?.Destroy();
+        Destroy();
     }
 
     public override void Update()
     {
-        if (!Terrorist.selfExplosion && Background != null && Background.transform != null)
+        if (Terrorist.selfExplosion) return;
+
+        var canSee = IsActive
+                  || Owner != null && Owner.AmOwner
+                  || PlayerControl.LocalPlayer.IsImpostor(AndCat: true)
+                  || CanSeeGhostInfo;
+
+        GameObject.SetActive(canSee);
+        Background?.SetActive(canSee);
+
+        if (Background != null)
         {
             Background.transform.Rotate(Vector3.forward * 50 * Time.fixedDeltaTime);
         }

@@ -4,7 +4,7 @@ public class KillTrap : NetworkCustomObject
 {
     static KillTrap()
     {
-        Register<KillTrap>((pos, payload) => new KillTrap(PlayerById(payload[0]), pos));
+        Register<KillTrap>((pos, payload) => OwnerFrom(payload) is { } owner ? new KillTrap(owner, pos) : null);
     }
 
     public static Sprite trapSprite = new ResourceSprite("Trap.png", 300);
@@ -13,7 +13,6 @@ public class KillTrap : NetworkCustomObject
     public bool isDisabled;
     public bool isTriggered;
     public bool IsKilled;
-    public PlayerControl trapper;
     public PlayerControl target;
 
     public static Sprite trapActiveSprite = new ResourceSprite("TrapActive.png", 300);
@@ -23,9 +22,9 @@ public class KillTrap : NetworkCustomObject
     public static AudioClip countdown => SoundEffectsManager.get("TrapperCountdown");
     public static AudioClip kill => SoundEffectsManager.get("TrapperKill");
 
-    public KillTrap(PlayerControl trapper, Vector3 pos)
+    public KillTrap(PlayerControl trapper, Vector3 pos) : base(trapper)
     {
-        var traps = AllObjects.OfType<KillTrap>().Where(x => x.trapper == trapper);
+        var traps = AllObjects.OfType<KillTrap>().Where(x => x != this && x.Owner == trapper);
         // 最初の罠を消す
         if (traps.Count() >= EvilTrapper.numTrap)
         {
@@ -52,7 +51,7 @@ public class KillTrap : NetworkCustomObject
         }, EvilTrapper.extensionTime);
 
         // 音を鳴らす
-        audioSource = GameObject.gameObject.AddComponent<AudioSource>();
+        audioSource = GameObject.AddComponent<AudioSource>();
         audioSource.priority = 0;
         audioSource.spatialBlend = 1;
         audioSource.volume = 0.6f;
@@ -63,14 +62,13 @@ public class KillTrap : NetworkCustomObject
         audioSource.minDistance = 0.5f;
         audioSource.rolloffMode = rollOffMode;
         audioSource.PlayOneShot(place);
-        this.trapper = trapper;
     }
 
     public override void OnDestroy()
     {
         try
         {
-            if (audioSource != null) audioSource?.Stop();
+            audioSource?.Stop();
         }
         catch { }
         base.OnDestroy();
@@ -78,12 +76,12 @@ public class KillTrap : NetworkCustomObject
 
     public override void OnMeetingEnd(MeetingHud __instance)
     {
-        this?.Destroy();
+        Destroy();
     }
 
     public static void ClearAllTraps(PlayerControl trapper, bool active)
     {
-        var traps = AllObjects.OfType<KillTrap>().Where(x => x.trapper == trapper && (active || !x.isTriggered)).ToArray();
+        var traps = AllObjects.OfType<KillTrap>().Where(x => x.Owner == trapper && (active || !x.isTriggered)).ToArray();
         foreach (var t in traps)
         {
             t?.Destroy();
@@ -98,8 +96,7 @@ public class KillTrap : NetworkCustomObject
 
         trap.isTriggered = true;
         trap.target = target;
-        var spriteRenderer = trap.GameObject.gameObject.GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = trapActiveSprite;
+        trap.GameObject.GetComponent<SpriteRenderer>().sprite = trapActiveSprite;
 
         ClearAllTraps(trapper, false);
 
@@ -155,7 +152,7 @@ public class KillTrap : NetworkCustomObject
                 {
                     // 正常にキルが発生する場合の処理
                     target.moveable = true;
-                    if (PlayerControl.LocalPlayer == trap.trapper)
+                    if (PlayerControl.LocalPlayer == trap.Owner)
                     {
                         var writer = StartRPC(CustomRPC.TrapperKill);
                         writer.Write(PlayerControl.LocalPlayer.PlayerId);
@@ -222,14 +219,14 @@ public class KillTrap : NetworkCustomObject
             if (distance < EvilTrapper.trapRange)
             {
                 target = PlayerControl.LocalPlayer;
-                if (PlayerControl.LocalPlayer.AmOwner)
+                if (PlayerControl.LocalPlayer.AmOwner && Owner != null)
                 {
                     var writer = StartRPC(CustomRPC.ActivateTrap);
-                    writer.Write(trapper.PlayerId);
+                    writer.Write(Owner.PlayerId);
                     writer.Write(PlayerControl.LocalPlayer.PlayerId);
                     writer.Write(NetworkId);
                     writer.EndRPC();
-                    activateTrap(trapper, PlayerControl.LocalPlayer, NetworkId);
+                    activateTrap(Owner, PlayerControl.LocalPlayer, NetworkId);
                 }
             }
         }
@@ -244,7 +241,7 @@ public class KillTrap : NetworkCustomObject
                 if (trap.target.IsAlive() && PlayerControl.LocalPlayer == trap.target)
                 {
                     trap.audioSource.Stop();
-                    RpcCustomMurderPlayer(trap.trapper, trap.target, false);
+                    RpcCustomMurderPlayer(trap.Owner, trap.target, false);
                 }
                 else
                 {

@@ -288,18 +288,12 @@ internal static class HudManagerStartPatch
     public static void createRoleSummaryButton(HudManager __instance)
     {
         roleSummaryButton = new CustomButton(
-            () =>
-            {
-                LobbyRoleInfo.RoleSummaryOnClick();
-            },
+            Modules.UI.Help.HelpScreen.Toggle,
             () => { return PlayerControl.LocalPlayer != null && LobbyBehaviour.Instance; },
             () =>
             {
                 if (PlayerCustomizationMenu.Instance || GameSettingMenu.Instance)
-                {
-                    if (LobbyRoleInfo.RolesSummaryUI != null)
-                        UObject.Destroy(LobbyRoleInfo.RolesSummaryUI);
-                }
+                    Modules.UI.Help.HelpScreen.Close();
                 return true;
             },
             () => { },

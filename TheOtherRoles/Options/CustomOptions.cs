@@ -1140,21 +1140,6 @@ public static class GameOptionsNextPagePatch
             var position = (Vector3)FastDestroyableSingleton<HudManager>.Instance?.GameSettings?.transform.localPosition;
             FastDestroyableSingleton<HudManager>.Instance.GameSettings.transform.localPosition = new Vector3(position.x, 2.9f, position.z);
         }
-
-        if (Input.GetKeyDown(ModInputManager.helpInput.keyCode))
-        {
-            var info = RoleInfo.getRoleInfoForPlayer(PlayerControl.LocalPlayer, false, false).FirstOrDefault();
-            if (LobbyRoleInfo.RolesSummaryUI == null)
-            {
-                if (InGame && info != null) LobbyRoleInfo.AddInfoCard(info);
-                else LobbyRoleInfo.RoleSummaryOnClick();
-            }
-            else
-            {
-                UObject.Destroy(LobbyRoleInfo.RolesSummaryUI);
-                LobbyRoleInfo.RolesSummaryUI = null;
-            }
-        }
     }
 }
 
@@ -1387,7 +1372,7 @@ public class HudManagerUpdate
             rolesSummaryButton.OnClick.RemoveAllListeners();
             rolesSummaryButton.OnClick.AddListener((Action)(() =>
             {
-                LobbyRoleInfo.RoleSummaryOnClick();
+                Modules.UI.Help.HelpScreen.Toggle();
             }));
             _ = CustomButton.SetKeyGuideOnSmallButton(rolesSummaryButtonObject, ModInputManager.helpInput.keyCode);
         }

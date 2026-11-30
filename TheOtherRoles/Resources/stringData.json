@@ -4042,6 +4042,146 @@
         "0": "Dragged by {0}",
         "13": "被 {0} 拖入梦渊"
     },
+    "help.tab.roles": {
+        "0": "Roles",
+        "13": "职业"
+    },
+    "help.tab.myInfo": {
+        "0": "My Role",
+        "13": "我的职业"
+    },
+    "help.tab.options": {
+        "0": "Game Options",
+        "13": "游戏设置"
+    },
+    "help.tab.guide": {
+        "0": "Guide",
+        "13": "操作说明"
+    },
+    "help.noTab": {
+        "0": "No help page available.",
+        "13": "没有可用的帮助页面"
+    },
+    "help.roles.empty": {
+        "0": "No roles match the filter.",
+        "13": "没有符合条件的职业"
+    },
+    "help.roles.filter.all": {
+        "0": "All",
+        "13": "全部"
+    },
+    "help.roles.team.impostor": {
+        "0": "Impostor",
+        "13": "伪装者"
+    },
+    "help.roles.team.neutral": {
+        "0": "Neutral",
+        "13": "中立"
+    },
+    "help.roles.team.crewmate": {
+        "0": "Crewmate",
+        "13": "船员"
+    },
+    "help.roles.team.modifier": {
+        "0": "Modifier",
+        "13": "附加能力"
+    },
+    "help.roles.team.ghost": {
+        "0": "Ghost",
+        "13": "幽灵职业"
+    },
+    "help.roles.team.other": {
+        "0": "Other",
+        "13": "其他"
+    },
+    "help.roles.detail.short": {
+        "0": "Summary",
+        "13": "简介"
+    },
+    "help.roles.detail.full": {
+        "0": "Details",
+        "13": "详细说明"
+    },
+    "help.roles.detail.intro": {
+        "0": "Introduction",
+        "13": "开场介绍"
+    },
+    "help.options.empty": {
+        "0": "No options to display.",
+        "13": "没有可显示的设置"
+    },
+    "help.options.vanilla": {
+        "0": "Vanilla Settings",
+        "13": "原版设置"
+    },
+    "help.options.filter.all": {
+        "0": "All",
+        "13": "全部"
+    },
+    "help.options.filter.general": {
+        "0": "General",
+        "13": "通用"
+    },
+    "help.options.filter.impostor": {
+        "0": "Impostor",
+        "13": "伪装者"
+    },
+    "help.options.filter.neutral": {
+        "0": "Neutral",
+        "13": "中立"
+    },
+    "help.options.filter.crewmate": {
+        "0": "Crewmate",
+        "13": "船员"
+    },
+    "help.options.filter.modifier": {
+        "0": "Modifier",
+        "13": "附加能力"
+    },
+    "help.myInfo.empty": {
+        "0": "No role assigned yet.",
+        "13": "尚未分配职业"
+    },
+    "help.myInfo.mainRole": {
+        "0": "Main Role",
+        "13": "主职业"
+    },
+    "help.myInfo.modifiers": {
+        "0": "Modifiers",
+        "13": "附加能力"
+    },
+    "help.myInfo.ghostRole": {
+        "0": "Ghost Role",
+        "13": "幽灵职业"
+    },
+    "help.guide.empty": {
+        "0": "Guide content is not available yet.",
+        "13": "尚未提供"
+    },
+    "help.roles.state.all": {
+        "0": "All",
+        "13": "全部"
+    },
+    "help.roles.state.enabled": {
+        "0": "Enabled",
+        "13": "已启用"
+    },
+    "help.roles.state.disabled": {
+        "0": "Disabled",
+        "13": "未启用"
+    },
+    "help.title": {
+        "0": "Help",
+        "13": "帮助"
+    },
+    "help.detail.back": {
+        "0": "< Back",
+        "13": "< 返回"
+    },
+    "help.roles.detail.options": {
+        "0": "Options",
+        "13": "设定"
+    },
     "colorSalmon": {
         "0": "Salmon",
         "13": "鲑鱼红"

@@ -76,6 +76,7 @@ public partial class TheOtherRolesPlugin : BasePlugin
         CrowdedPlayer.Start();
         CustomColors.Load();
         CustomOptionHolder.Load();
+        Modules.UI.Help.HelpScreen.Initialize();
         if (ModConfig.ToggleCursor.Value) enableCursor(true);
 
         SubmergedCompatibility.Initialize();

@@ -99,6 +99,10 @@ public class ControllerManagerUpdate
 
     private static void Postfix(ControllerManager __instance)
     {
+        UI.Help.HelpScreen.Update();
+
+        if (ShowButtons && PlayerControl.LocalPlayer != null && Input.GetKeyDown(ModInputManager.helpInput.keyCode))
+            UI.Help.HelpScreen.Toggle();
 
         if (Input.GetKeyDown(ModInputManager.screenResolution.keyCode))
         {

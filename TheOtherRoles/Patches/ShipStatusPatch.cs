@@ -6,7 +6,7 @@ public class ShipStatusPatch
     [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.Start)), HarmonyPostfix]
     public static void ShipStatusStartPrefix(ShipStatus __instance)
     {
-        if (LobbyRoleInfo.RolesSummaryUI != null) LobbyRoleInfo.RolesSummaryUI.SetActive(false);
+        Modules.UI.Help.HelpScreen.Close();
 
         if (isFungle)
         {

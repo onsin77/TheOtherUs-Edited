@@ -15,10 +15,16 @@ public class CustomButton
 
     public static Sprite HandcuffedSprite = new ResourceSprite("DeputyHandcuffed.png");
     public static Sprite LockedSprite = HandcuffedSprite;
-    public static bool IsLocked;
+
+    public bool IsLocked;
+    public bool IsHandcuffRevealed;
+    private Action<CustomButton> LockedOnClick;
+    private Sprite spriteBeforeHandcuff;
 
     public bool HandCuffedActive;
     public float HandCuffTime;
+
+    private bool handcuffLatent;
 
     private Action OnClick;
     private readonly Action InitialOnClick;
@@ -213,9 +219,20 @@ public class CustomButton
 
         actionButtonRenderer.color = new Color(1f, 1f, 1f, 0.3f);
 
+        if (IsLocked)
+        {
+            LockedOnClick?.Invoke(this);
+            return;
+        }
+
         if (!IsEffectActive && Timer < 0 && CouldUse())
         {
+            if (isHandcuffed) return;
+
             OnClick();
+
+            if (handcuffLatent) return;
+
             if (HasEffect && !IsEffectActive)
             {
                 EffectTimer = EffectDuration;
@@ -232,11 +249,32 @@ public class CustomButton
         {
             OnEffectClick?.Invoke();
         }
+    }
 
-        // Deputy skip onClickEvent if handcuffed
-        if (Sheriff.handcuffedKnows.TryGetValue(PlayerControl.LocalPlayer.PlayerId, out var val) && val > 0f)
-            return;
+    private static readonly Action<CustomButton> HackLockedAction = _ => { };
 
+    public void LockWithAction(Action<CustomButton> lockedOnClick)
+    {
+        IsLocked = true;
+        LockedOnClick = lockedOnClick;
+    }
+
+    public void RevealHandcuff(Sprite handcuffSprite)
+    {
+        if (!IsHandcuffRevealed) spriteBeforeHandcuff = Sprite;
+        IsHandcuffRevealed = true;
+        Sprite = handcuffSprite;
+        actionButton.cooldownTimerText.color = new Color32(0, 204, 0, 255);
+    }
+
+    public void Unlock()
+    {
+        IsLocked = false;
+        IsHandcuffRevealed = false;
+        LockedOnClick = null;
+        if (spriteBeforeHandcuff != null) Sprite = spriteBeforeHandcuff;
+        spriteBeforeHandcuff = null;
+        actionButton.cooldownTimerText.color = new Color(1, 1, 1);
     }
 
     public static void HudUpdate()
@@ -408,11 +446,7 @@ public class CustomButton
             EffectTimer -= Time.deltaTime * (HasEffect && IsEffectActive ? 1f : 1f);
         }
 
-        if (isHandcuffed)
-        {
-            setActive(false);
-            return;
-        }
+        if (isHandcuffed) setActive(false);
 
         if (AidAction != null && aidHotkey.HasValue && Input.GetKeyDown(aidHotkey.Value))
         {
@@ -467,14 +501,29 @@ public class CustomButton
                 : new Color(1, 1, 1);
         }
 
+        handcuffLatent = Sheriff.handcuffedPlayers.Contains(PlayerControl.LocalPlayer.PlayerId);
+        // 延迟一帧执行setHandcuffedKnows
+        OnClick = handcuffLatent
+            ? (() => _ = new LateTask(() => Sheriff.setHandcuffedKnows(), 0f, "HandcuffNotice"))
+            : InitialOnClick;
+
         if ((hotkey.HasValue && Input.GetKeyDown(hotkey.Value)) || (originalHotkey.HasValue && Input.GetKeyDown(originalHotkey.Value)))
         {
             onClickEvent();
         }
 
-        OnClick = Sheriff.handcuffedPlayers.Contains(PlayerControl.LocalPlayer.PlayerId)
-            ? (() => Sheriff.setHandcuffedKnows())
-            : InitialOnClick;
+        var hacked = Glitch.IsHacked(PlayerControl.LocalPlayer);
+        if (hacked && !IsLocked)
+            LockWithAction(HackLockedAction);
+        else if (!hacked && IsLocked && LockedOnClick == HackLockedAction)
+            Unlock();
+
+        if (hacked)
+        {
+            RevealHandcuff(Glitch.lockSprite);
+            actionButton.SetCoolDown(Glitch.hackTimer, Glitch.HackDuration);
+            actionButton.cooldownTimerText.color = Palette.ImpostorRed;
+        }
     }
 
     /// <summary>
@@ -549,9 +598,11 @@ public class CustomButton
             // For non custom buttons, we can set these manually.
             couldUse ??= button.CouldUse;
             var replacementHandcuffedButton = new CustomButton(() => { }, () => { return true; }, couldUse, () => { },
-                IsLocked ? LockedSprite : HandcuffedSprite, button.hudManager, button.textTemplate, null,
+                button.IsHandcuffRevealed ? LockedSprite : HandcuffedSprite, button.hudManager, button.textTemplate, null,
                 true, Sheriff.handcuffDuration, null, null, null, button.mirror);
-            replacementHandcuffedButton.Timer = replacementHandcuffedButton.EffectDuration;
+
+            replacementHandcuffedButton.Timer = Sheriff.handcuffDuration;
+            replacementHandcuffedButton.EffectTimer = 0f;
             replacementHandcuffedButton.actionButton.cooldownTimerText.color = new Color32(0, 204, 0, 255);
             replacementHandcuffedButton.IsEffectActive = true;
             if (deputyHandcuffedButtons.ContainsKey(PlayerControl.LocalPlayer.PlayerId))

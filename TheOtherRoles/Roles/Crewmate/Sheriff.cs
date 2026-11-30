@@ -43,7 +43,7 @@ public static class Sheriff
 
         if (active)
         {
-            handcuffedKnows.Add(playerId, handcuffDuration);
+            handcuffedKnows[playerId] = handcuffDuration;
             handcuffedPlayers.RemoveAll(x => x == playerId);
         }
 

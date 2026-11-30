@@ -66,6 +66,7 @@ public enum CustomRPC : byte
     ShifterShift,
     SwapperSwap,
     GlitchMimic,
+    GlitchHack,
     CamouflagerCamouflage,
     NoCheckStartMeeting,
     ProphetExamine,
@@ -1306,6 +1307,15 @@ public static class RPCProcedure
         }
     }
 
+    public static void GlitchHack(byte targetId)
+    {
+        var target = PlayerById(targetId);
+        if (target == null || Glitch.Player == null) return;
+
+        Glitch.hackedTarget = target;
+        Glitch.hackTimer = Glitch.HackDuration;
+    }
+
     public static void GlitchMimic(byte playerId, bool mimic)
     {
         var target = PlayerById(playerId);
@@ -2510,6 +2520,10 @@ internal class RPCHandlerPatch
 
             case CustomRPC.GlitchMimic:
                 RPCProcedure.GlitchMimic(reader.ReadByte(), reader.ReadBoolean());
+                break;
+
+            case CustomRPC.GlitchHack:
+                RPCProcedure.GlitchHack(reader.ReadByte());
                 break;
 
             case CustomRPC.CamouflagerCamouflage:

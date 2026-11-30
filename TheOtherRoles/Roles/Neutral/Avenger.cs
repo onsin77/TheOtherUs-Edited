@@ -84,6 +84,12 @@ public class Avenger
             Target = killer;
             Lovers.clearAndReload();
 
+            if (Executioner.target == target && Executioner.executioner != null && !Executioner.executioner.Data.IsDead)
+            {
+                RPCProcedure.setRole(Executioner.executioner.PlayerId, (byte)RoleId.Pursuer);
+                Executioner.clearAndReload();
+            }
+
             if (otherLover == Lawyer.target && Lawyer.lawyer != null)
                 Lawyer.PromotesToPursuer(false);
             if (otherLover == Executioner.target && Executioner.executioner != null)

@@ -1036,12 +1036,12 @@ public class CustomOptionHolder
 
         //-------------------------- Impostor Options 100000 -------------------------- //
 
-        wolfLordSpawnRate = Create(101000, Types.Impostor, Cs(WolfLord.color, "WolfLord"), rates, null, true);
+        wolfLordSpawnRate = CreateRoleOption(101000, Types.Impostor, Cs(WolfLord.color, "WolfLord"), rates, RoleId.WolfLord, null, true);
 
-        poucherSpawnRate = Create(103200, Types.Impostor, Cs(Palette.ImpostorRed, "Poucher"), rates, null, true,
+        poucherSpawnRate = CreateRoleOption(103200, Types.Impostor, Cs(Palette.ImpostorRed, "Poucher"), rates, RoleId.Poucher, null, true,
             onChange: (x) => { if (modifierPoucher.Selection > 0 && x.Selection > 0) x.updateSelection(0); });
 
-        professionalSpawnRate = Create(103700, Types.Impostor, Cs(Palette.ImpostorRed, "Professional"), rates, null, true,
+        professionalSpawnRate = CreateRoleOption(103700, Types.Impostor, Cs(Palette.ImpostorRed, "Professional"), rates, RoleId.Professional, null, true,
             onChange: (x) => { if (modifierProfessional.Selection > 0 && x.Selection > 0) x.updateSelection(0); });
         professionalWhoCanSeeBodies = Create(103701, Types.Impostor, "professionalWhoCanSeeBodies",
             ["professionalWhoCanSeeBodies.1", "professionalWhoCanSeeBodies.2", "professionalWhoCanSeeBodies.3"], 1, professionalSpawnRate,
@@ -1049,13 +1049,13 @@ public class CustomOptionHolder
         professionalBaitKiller = Create(103702, Types.Impostor, "professionalBaitKiller", true, professionalSpawnRate,
             onChange: (x) => { if (modifierProfessionalBaitKiller.Selection != x.Selection) modifierProfessionalBaitKiller.updateSelection(x.Selection); });
 
-        glitchSpawnRate = Create(101100, Types.Impostor, Cs(Glitch.color, "Glitch"), rates, null, true);
+        glitchSpawnRate = CreateRoleOption(101100, Types.Impostor, Cs(Glitch.color, "Glitch"), rates, RoleId.Glitch, null, true);
         glitchMimicCooldown = Create(101101, Types.Impostor, "glitchMimicCooldown", 15f, 10f, 60f, 2.5f, glitchSpawnRate);
         glitchMimicDuration = Create(101102, Types.Impostor, "glitchMimicDuration", 15f, 1f, 20f, 0.5f, glitchSpawnRate);
         glitchHackCooldown = Create(101103, Types.Impostor, "glitchHackCooldown", 15f, 10f, 60f, 2.5f, glitchSpawnRate);
         glitchHackDuration = Create(101104, Types.Impostor, "glitchHackDuration", 15f, 1f, 20f, 0.5f, glitchSpawnRate);
 
-        bomberSpawnRate = Create(101200, Types.Impostor, Cs(Bomber.color, "Bomber"), rates, null, true);
+        bomberSpawnRate = CreateRoleOption(101200, Types.Impostor, Cs(Bomber.color, "Bomber"), rates, RoleId.Bomber, null, true);
         bomberBombCooldown = Create(101201, Types.Impostor, "bomberBombCooldown", 25f, 10f, 60f, 2.5f, bomberSpawnRate);
         bomberDelay = Create(101202, Types.Impostor, "bomberDelay", 5f, 0f, 20f, 0.5f, bomberSpawnRate);
         bomberTimer = Create(101203, Types.Impostor, "bomberTimer", 10f, 5f, 30f, 0.5f, bomberSpawnRate);
@@ -1063,16 +1063,16 @@ public class CustomOptionHolder
         bomberCanGiveToBomber = Create(101205, Types.Impostor, "bomberCanGiveToBomber", false, bomberSpawnRate);
         bomberHotPotatoMode = Create(101206, Types.Impostor, "bomberHotPotatoMode", true, bomberSpawnRate);
 
-        undertakerSpawnRate = Create(101300, Types.Impostor, Cs(Undertaker.color, "Undertaker"), rates, null, true);
+        undertakerSpawnRate = CreateRoleOption(101300, Types.Impostor, Cs(Undertaker.color, "Undertaker"), rates, RoleId.Undertaker, null, true);
         undertakerDragingDelaiAfterKill = Create(101301, Types.Impostor, "undertakerDragingDelaiAfterKill", 0f, 0f, 15, 0.5f, undertakerSpawnRate);
         undertakerDragingAfterVelocity = Create(101302, Types.Impostor, "undertakerDragingAfterVelocity", 0.75f, 0.5f, 1.5f, 0.125f, undertakerSpawnRate);
         undertakerCanDragAndVent = Create(101303, Types.Impostor, "undertakerCanDragAndVent", true, undertakerSpawnRate);
 
-        camouflagerSpawnRate = Create(101400, Types.Impostor, Cs(Camouflager.color, "Camouflager"), rates, null, true);
+        camouflagerSpawnRate = CreateRoleOption(101400, Types.Impostor, Cs(Camouflager.color, "Camouflager"), rates, RoleId.Camouflager, null, true);
         camouflagerCooldown = Create(101401, Types.Impostor, "camouflagerCooldown", 25f, 10f, 60f, 2.5f, camouflagerSpawnRate);
         camouflagerDuration = Create(101402, Types.Impostor, "camouflagerDuration", 12.5f, 1f, 20f, 0.5f, camouflagerSpawnRate);
 
-        vampireSpawnRate = Create(101500, Types.Impostor, Cs(Vampire.color, "Vampire"), rates, null, true);
+        vampireSpawnRate = CreateRoleOption(101500, Types.Impostor, Cs(Vampire.color, "Vampire"), rates, RoleId.Vampire, null, true);
         vampireKillDelay = Create(101501, Types.Impostor, "vampireKillDelay", 5f, 1f, 10f, 0.5f, vampireSpawnRate);
         vampireCooldown = Create(101502, Types.Impostor, "vampireCooldown", 25f, 10f, 60f, 2.5f, vampireSpawnRate);
         vampireGarlicButton = Create(101503, Types.Impostor, "vampireGarlicButton", true, vampireSpawnRate);
@@ -1081,19 +1081,19 @@ public class CustomOptionHolder
         vampireRecruitCooldown = Create(101506, Types.Impostor, "vampireRecruitCooldown", 15f, 5f, 30f, 5f, vampireCanRecruit);
         vampireRecruitRange = Create(101507, Types.Impostor, "vampireRecruitRange", 2.5f, 1.5f, 4f, 0.5f, vampireCanRecruit, format: "unitTimes");
 
-        eraserSpawnRate = Create(101600, Types.Impostor, Cs(Eraser.color, "Eraser"), rates, null, true);
+        eraserSpawnRate = CreateRoleOption(101600, Types.Impostor, Cs(Eraser.color, "Eraser"), rates, RoleId.Eraser, null, true);
         eraserCooldown = Create(101601, Types.Impostor, "eraserCooldown", 25f, 10f, 120f, 2.5f, eraserSpawnRate);
         eraserCanEraseAnyone = Create(101602, Types.Impostor, "eraserCanEraseAnyone", false, eraserSpawnRate);
         erasercanEraseGuess = Create(101603, Types.Impostor, "erasercanEraseGuess", false, eraserSpawnRate);
 
-        butcherSpawnRate = Create(103100, Types.Impostor, Cs(Palette.ImpostorRed, "Butcher"), rates, null, true);
+        butcherSpawnRate = CreateRoleOption(103100, Types.Impostor, Cs(Palette.ImpostorRed, "Butcher"), rates, RoleId.Butcher, null, true);
         butcherDissectionCooldown = Create(103101, Types.Impostor, "butcherDissectionCooldown", 25f, 10f, 60f, 2.5f, butcherSpawnRate);
         butcherDissectionDuration = Create(103102, Types.Impostor, "butcherDissectionDuration", 1f, 0f, 10f, 0.25f, butcherSpawnRate);
         butcherDissectedBodyCount = Create(103103, Types.Impostor, "butcherDissectedBodyCount", 5, 3, 15, 1, butcherSpawnRate);
 
-        mimicSpawnRate = Create(101700, Types.Impostor, Cs(Mimic.color, "Mimic"), rates, null, true);
+        mimicSpawnRate = CreateRoleOption(101700, Types.Impostor, Cs(Mimic.color, "Mimic"), rates, RoleId.Mimic, null, true);
 
-        marionetteSpawnRate = Create(101800, Types.Impostor, Cs(Marionette.color, "Marionette"), rates, null, true);
+        marionetteSpawnRate = CreateRoleOption(101800, Types.Impostor, Cs(Marionette.color, "Marionette"), rates, RoleId.Marionette, null, true);
         marionettePlaceCooldown = Create(101801, Types.Impostor, "marionettePlaceCooldown", 10f, 5f, 30f, 2.5f, marionetteSpawnRate);
         marionetteDecoyDelayedDisplay = Create(101802, Types.Impostor, "marionetteDecoyDelayedDisplay", 10f, 5f, 30f, 2.5f, marionetteSpawnRate);
         marionetteDecoyPermanent = Create(101803, Types.Impostor, "marionetteDecoyPermanent", true, marionetteSpawnRate);
@@ -1104,20 +1104,20 @@ public class CustomOptionHolder
         marionetteShowDecoy = Create(101807, Types.Impostor, "marionetteShowDecoy", ["marionetteShowDecoy.0", "marionetteShowDecoy.1", "marionetteShowDecoy.2"], 2, marionetteSpawnRate);
         marionetteMonitoringCanMove = Create(101808, Types.Impostor, "marionetteMonitoringCanMove", true, marionetteSpawnRate);
 
-        tricksterSpawnRate = Create(102000, Types.Impostor, Cs(Trickster.color, "Trickster"), rates, null, true);
+        tricksterSpawnRate = CreateRoleOption(102000, Types.Impostor, Cs(Trickster.color, "Trickster"), rates, RoleId.Trickster, null, true);
         tricksterPlaceBoxCooldown = Create(102001, Types.Impostor, "tricksterPlaceBoxCooldown", 20f, 2.5f, 30f, 2.5f, tricksterSpawnRate);
         tricksterLightsOutCooldown = Create(102002, Types.Impostor, "tricksterLightsOutCooldown", 25f, 10f, 60f, 2.5f, tricksterSpawnRate);
         tricksterLightsOutDuration = Create(102003, Types.Impostor, "tricksterLightsOutDuration", 12.5f, 5f, 60f, 0.5f, tricksterSpawnRate);
 
-        cleanerSpawnRate = Create(102100, Types.Impostor, Cs(Cleaner.color, "Cleaner"), rates, null, true);
+        cleanerSpawnRate = CreateRoleOption(102100, Types.Impostor, Cs(Cleaner.color, "Cleaner"), rates, RoleId.Cleaner, null, true);
         cleanerCooldown = Create(102101, Types.Impostor, "cleanerCooldown", 25f, 10f, 60f, 2.5f, cleanerSpawnRate);
 
-        warlockSpawnRate = Create(102200, Types.Impostor, Cs(Warlock.color, "Warlock"), rates, null, true);
+        warlockSpawnRate = CreateRoleOption(102200, Types.Impostor, Cs(Warlock.color, "Warlock"), rates, RoleId.Warlock, null, true);
         warlockCooldown = Create(102201, Types.Impostor, "warlockCooldown", 20f, 10f, 60f, 2.5f, warlockSpawnRate);
         warlockRootTime = Create(102202, Types.Impostor, "warlockRootTime", 3f, 0f, 15f, 0.25f, warlockSpawnRate);
         warlockFriendlyFire = Create(102203, Types.Impostor, "warlockFriendlyFire", true, warlockSpawnRate);
 
-        bountyHunterSpawnRate = Create(102300, Types.Impostor, Cs(BountyHunter.color, "BountyHunter"), rates, null, true);
+        bountyHunterSpawnRate = CreateRoleOption(102300, Types.Impostor, Cs(BountyHunter.color, "BountyHunter"), rates, RoleId.BountyHunter, null, true);
         bountyHunterBountyDuration = Create(102301, Types.Impostor, "bountyHunterBountyDuration", 60f, 10f, 180f, 5f, bountyHunterSpawnRate);
         bountyHunterReducedCooldown = Create(102302, Types.Impostor, "bountyHunterReducedCooldown", 2.5f, 0f, 30f, 0.5f, bountyHunterSpawnRate);
         bountyHunterPunishmentTime = Create(102303, Types.Impostor, "bountyHunterPunishmentTime", 10f, 0f, 60f, 2.5f, bountyHunterSpawnRate);
@@ -1125,7 +1125,7 @@ public class CustomOptionHolder
         bountyHunterArrowUpdateIntervall = Create(102305, Types.Impostor, "bountyHunterArrowUpdateIntervall", 0.5f, 0f, 15f, 0.5f, bountyHunterShowArrow);
         bountyHunterChangeTargetCooldown = Create(102306, Types.Impostor, "bountyHunterChangeTargetCooldown", 30f, 15f, 90f, 2.5f, bountyHunterSpawnRate);
 
-        witchSpawnRate = Create(102400, Types.Impostor, Cs(Witch.color, "Witch"), rates, null, true);
+        witchSpawnRate = CreateRoleOption(102400, Types.Impostor, Cs(Witch.color, "Witch"), rates, RoleId.Witch, null, true);
         witchCooldown = Create(102401, Types.Impostor, "witchCooldown", 20f, 10f, 60, 2.5f, witchSpawnRate);
         witchAdditionalCooldown = Create(102402, Types.Impostor, "witchAdditionalCooldown", 5f, 0f, 60f, 2.5f, witchSpawnRate);
         witchCanSpellAnyone = Create(102403, Types.Impostor, "witchCanSpellAnyone", false, witchSpawnRate);
@@ -1134,17 +1134,17 @@ public class CustomOptionHolder
         witchVoteSavesTargets = Create(102406, Types.Impostor, "witchVoteSavesTargets", true, witchSpawnRate);
         witchSpellRange = Create(102407, Types.Impostor, "witchSpellRangeExtension", 1f, 1f, 3.5f, 0.125f, witchSpawnRate, format: "unitTimes");
 
-        ninjaSpawnRate = Create(102500, Types.Impostor, Cs(Ninja.color, "Ninja"), rates, null, true);
+        ninjaSpawnRate = CreateRoleOption(102500, Types.Impostor, Cs(Ninja.color, "Ninja"), rates, RoleId.Ninja, null, true);
         ninjaCooldown = Create(102501, Types.Impostor, "ninjaCooldown", 20f, 10f, 60f, 2.5f, ninjaSpawnRate);
         ninjaKnowsTargetLocation = Create(102502, Types.Impostor, "ninjaKnowsTargetLocation", true, ninjaSpawnRate);
         ninjaTraceTime = Create(102503, Types.Impostor, "ninjaTraceTime", 6f, 1f, 20f, 0.5f, ninjaSpawnRate);
         ninjaTraceColorTime = Create(102504, Types.Impostor, "ninjaTraceColorTime", 3f, 0f, 20f, 0.5f, ninjaSpawnRate);
         ninjaInvisibleDuration = Create(102505, Types.Impostor, "ninjaInvisibleDuration", 10f, 0f, 20f, 0.5f, ninjaSpawnRate);
 
-        blackmailerSpawnRate = Create(102600, Types.Impostor, Cs(Blackmailer.color, "Blackmailer"), rates, null, true);
+        blackmailerSpawnRate = CreateRoleOption(102600, Types.Impostor, Cs(Blackmailer.color, "Blackmailer"), rates, RoleId.Blackmailer, null, true);
         blackmailerCooldown = Create(102601, Types.Impostor, "blackmailerCooldown", 15f, 5f, 120f, 2.5f, blackmailerSpawnRate);
 
-        terroristSpawnRate = Create(102700, Types.Impostor, Cs(Terrorist.color, "Terrorist"), rates, null, true);
+        terroristSpawnRate = CreateRoleOption(102700, Types.Impostor, Cs(Terrorist.color, "Terrorist"), rates, RoleId.Terrorist, null, true);
         terroristMode = Create(102701, Types.Impostor, "terroristMode", ["terroristMode1", "terroristMode2"], terroristSpawnRate);
         terroristBombCooldown = Create(102702, Types.Impostor, "terroristBombCooldown", 15f, 5f, 60f, 2.5f, terroristSpawnRate);
         terroristBombActiveAfter = Create(102703, Types.Impostor, "terroristBombActiveAfter", 15f, 1f, 15f, 0.5f, terroristSpawnRate,
@@ -1157,10 +1157,10 @@ public class CustomOptionHolder
             isHidden: () => { return terroristMode.Selection == 0; });
         terroristDefuseDuration = Create(102708, Types.Impostor, "terroristDefuseDuration", 2f, 0f, 30f, 0.5f, terroristBombCanDefuse);
 
-        minerSpawnRate = Create(102800, Types.Impostor, Cs(Miner.color, "Miner"), rates, null, true);
+        minerSpawnRate = CreateRoleOption(102800, Types.Impostor, Cs(Miner.color, "Miner"), rates, RoleId.Miner, null, true);
         minerCooldown = Create(102801, Types.Impostor, "minerCooldown", 20f, 10f, 60f, 2.5f, minerSpawnRate);
 
-        yoyoSpawnRate = Create(102900, Types.Impostor, Cs(Yoyo.color, "Yoyo"), rates, null, true);
+        yoyoSpawnRate = CreateRoleOption(102900, Types.Impostor, Cs(Yoyo.color, "Yoyo"), rates, RoleId.Yoyo, null, true);
         yoyoMarkCooldown = Create(102901, Types.Impostor, "yoyoMarkCooldown", 15f, 2.5f, 120f, 2.5f, yoyoSpawnRate);
         yoyoBlinkDuration = Create(102902, Types.Impostor, "yoyoBlinkDuration", 15f, 2.5f, 120f, 2.5f, yoyoSpawnRate);
         yoyoMarkStaysOverMeeting = Create(102903, Types.Impostor, "yoyoMarkStaysOverMeeting", false, yoyoSpawnRate);
@@ -1168,7 +1168,7 @@ public class CustomOptionHolder
         yoyoAdminTableCooldown = Create(102905, Types.Impostor, "yoyoAdminTableCooldown", 15f, 2.5f, 120f, 2.5f, yoyoHasAdminTable);
         yoyoSilhouetteVisibility = Create(102906, Types.Impostor, "yoyoSilhouetteVisibility", ["0%", "10%", "20%", "30%", "40%", "50%"], yoyoSpawnRate);
 
-        evilTrapperSpawnRate = Create(103000, Types.Impostor, Cs(EvilTrapper.color, "EvilTrapper"), rates, null, true);
+        evilTrapperSpawnRate = CreateRoleOption(103000, Types.Impostor, Cs(EvilTrapper.color, "EvilTrapper"), rates, RoleId.EvilTrapper, null, true);
         evilTrapperNumTrap = Create(103001, Types.Impostor, "evilTrapperNumTrap", 2, 1, 10, 1, evilTrapperSpawnRate);
         evilTrapperExtensionTime = Create(103002, Types.Impostor, "evilTrapperExtensionTime", 5f, 2f, 10f, 0.5f, evilTrapperSpawnRate);
         evilTrapperCooldown = Create(103003, Types.Impostor, "evilTrapperCooldown", 15f, 10f, 60f, 2.5f, evilTrapperSpawnRate);
@@ -1178,28 +1178,28 @@ public class CustomOptionHolder
         evilTrapperKillSoundRange = Create(103007, Types.Impostor, "evilTrapperKillSoundRange", 5f, 0.5f, 12f, 0.5f, evilTrapperSpawnRate, format: "unitMeters");
         evilTrapperPlaceSoundRange = Create(103008, Types.Impostor, "evilTrapperPlaceSoundRange", 2.5f, 0.5f, 12f, 0.5f, evilTrapperSpawnRate, format: "unitMeters");
 
-        gamblerSpawnRate = Create(103300, Types.Impostor, Cs(Gambler.color, "Gambler"), rates, null, true);
+        gamblerSpawnRate = CreateRoleOption(103300, Types.Impostor, Cs(Gambler.color, "Gambler"), rates, RoleId.Gambler, null, true);
         gamblerMinCooldown = Create(103301, Types.Impostor, "gamblerMinCooldown", 2.5f, 0f, 45f, 0.5f, gamblerSpawnRate);
         gamblerMaxCooldown = Create(103302, Types.Impostor, "gamblerMaxCooldown", 40f, 10f, 90f, 2.5f, gamblerSpawnRate);
         gamblerSuccessRate = Create(103303, Types.Impostor, "gamblerSuccessRate", rates, 5, gamblerSpawnRate);
 
-        grenadierSpawnRate = Create(103400, Types.Impostor, Cs(Grenadier.color, "Grenadier"), rates, null, true);
+        grenadierSpawnRate = CreateRoleOption(103400, Types.Impostor, Cs(Grenadier.color, "Grenadier"), rates, RoleId.Grenadier, null, true);
         grenadierCooldown = Create(103401, Types.Impostor, "grenadierCooldown", 20f, 0f, 45f, 2.5f, grenadierSpawnRate);
         grenadierDuration = Create(103402, Types.Impostor, "grenadierDuration", 8f, 4f, 10f, 0.5f, grenadierSpawnRate);
         grenadierFlashRadius = Create(103403, Types.Impostor, "grenadierFlashRadius", 1f, 0.25f, 5f, 0.125f, grenadierSpawnRate, format: "unitTimes");
         grenadierTeamIndicators = Create(103404, Types.Impostor, "grenadierTeamIndicators", true, grenadierSpawnRate);
 
-        gunsmithSpawnRate = Create(103500, Types.Impostor, Cs(Gunsmith.color, "Gunsmith"), rates, null, true);
+        gunsmithSpawnRate = CreateRoleOption(103500, Types.Impostor, Cs(Gunsmith.color, "Gunsmith"), rates, RoleId.Gunsmith, null, true);
         gunsmithKillCooldown = Create(103501, Types.Impostor, "killCooldown", 25f, 10f, 60f, 2.5f, gunsmithSpawnRate);
         gunsmithSetKillCooldown = Create(103502, Types.Impostor, "gunsmithSetKillCooldown", 0f, 0f, 7.5f, 0.5f, gunsmithSpawnRate);
         gunsmithMaxChangeCount = Create(103503, Types.Impostor, "gunsmithMaxChangeCount", 5, 1, 15, 1, gunsmithSpawnRate);
 
-        berserkerSpawnRate = Create(103600, Types.Impostor, Cs(Berserker.color, "Berserker"), rates, null, true);
+        berserkerSpawnRate = CreateRoleOption(103600, Types.Impostor, Cs(Berserker.color, "Berserker"), rates, RoleId.Berserker, null, true);
         berserkerKillCooldown = Create(103601, Types.Impostor, "killCooldown", 25f, 10f, 60f, 2.5f, berserkerSpawnRate);
         berserkerRampageCooldown = Create(103602, Types.Impostor, "berserkerRampageCooldown", 10f, 5f, 60f, 0.5f, berserkerSpawnRate);
         berserkerRampageDuration = Create(103603, Types.Impostor, "berserkerKillDuration", 3f, 0.5f, 10f, 0.25f, berserkerSpawnRate);
 
-        gaolerSpawnRate = Create(103800, Types.Impostor, Cs(Gaoler.color, "gaoler"), rates, null, true);
+        gaolerSpawnRate = CreateRoleOption(103800, Types.Impostor, Cs(Gaoler.color, "gaoler"), rates, RoleId.Gaoler, null, true);
         gaolerSelectionWindow = Create(103801, Types.Impostor, "gaolerSelectionWindow", 60f, 30f, 120f, 5f, gaolerSpawnRate);
         gaolerMaxUses = Create(103802, Types.Impostor, "gaolerMaxUses", 2f, 1f, 5f, 1f, gaolerSpawnRate);
         gaolerCanPassMapAfterDeath = Create(103803, Types.Impostor, "gaolerCanPassMapAfterDeath", false, gaolerSpawnRate);
@@ -1207,7 +1207,7 @@ public class CustomOptionHolder
 
         //-------------------------- Neutral Options 200000 -------------------------- //
 
-        survivorSpawnRate = Create(202800, Types.Neutral, Cs(Survivor.color, "Survivor"), rates, null, true);
+        survivorSpawnRate = CreateRoleOption(202800, Types.Neutral, Cs(Survivor.color, "Survivor"), rates, RoleId.Survivor, null, true);
         survivorVestEnable = Create(202801, Types.Neutral, "survivorVestEnable", true, survivorSpawnRate);
         survivorVestNumber = Create(202802, Types.Neutral, "survivorVestNumber", 5f, 1f, 20f, 1f, survivorVestEnable);
         survivorVestCooldown = Create(202803, Types.Neutral, "survivorVestCooldown", 20f, 2.5f, 60f, 2.5f, survivorVestEnable);
@@ -1217,11 +1217,11 @@ public class CustomOptionHolder
         survivorBlanksCooldown = Create(202807, Types.Neutral, "survivorBlanksCooldown", 20f, 5f, 60f, 2.5f, survivorBlanksEnable);
         survivorBlanksNumber = Create(202808, Types.Neutral, "survivorBlanksNumber", 6f, 1f, 20f, 1f, survivorBlanksEnable);
 
-        amnisiacSpawnRate = Create(201100, Types.Neutral, Cs(Amnisiac.color, "Amnisiac"), rates, null, true);
+        amnisiacSpawnRate = CreateRoleOption(201100, Types.Neutral, Cs(Amnisiac.color, "Amnisiac"), rates, RoleId.Amnisiac, null, true);
         amnisiacShowArrows = Create(201101, Types.Neutral, "amnisiacShowArrows", true, amnisiacSpawnRate);
         amnisiacResetRole = Create(201102, Types.Neutral, "amnisiacResetRole", true, amnisiacSpawnRate);
 
-        jesterSpawnRate = Create(201000, Types.Neutral, Cs(Jester.color, "Jester"), rates, null, true);
+        jesterSpawnRate = CreateRoleOption(201000, Types.Neutral, Cs(Jester.color, "Jester"), rates, RoleId.Jester, null, true);
         jesterCanCallEmergency = Create(201001, Types.Neutral, "canCallEmergency", true, jesterSpawnRate);
         jesterCanVent = Create(201002, Types.Neutral, "jesterCanVent", true, jesterSpawnRate);
         jesterHasImpostorVision = Create(201003, Types.Neutral, "hasImpVision", true, jesterSpawnRate);
@@ -1234,24 +1234,24 @@ public class CustomOptionHolder
         soulSightScoreToWin = Create(203403, Types.Neutral, "获胜需获得的分数", 3, 1, 6, 1, soulSightSpawnRate);
         soulSightSoloWin = Create(203404, Types.Neutral, "是否独立获胜", false, soulSightSpawnRate);*/
 
-        partTimerSpawnRate = Create(202900, Types.Neutral, Cs(PartTimer.color, "PartTimer"), rates, null, true);
+        partTimerSpawnRate = CreateRoleOption(202900, Types.Neutral, Cs(PartTimer.color, "PartTimer"), rates, RoleId.PartTimer, null, true);
         partTimerCooldown = Create(202901, Types.Neutral, "partTimerCooldown", 20f, 2.5f, 60f, 2.5f, partTimerSpawnRate);
         partTimerDeathTurn = Create(202902, Types.Neutral, "partTimerDeathTurn", 2, 1, 6, 1, partTimerSpawnRate);
         partTimerKnowsRole = Create(202903, Types.Neutral, "partTimerIsCheckTargetRole", true, partTimerSpawnRate);
 
-        witnessSpawnRate = Create(203000, Types.Neutral, Cs(Witness.color, "Witness"), rates, null, true);
+        witnessSpawnRate = CreateRoleOption(203000, Types.Neutral, Cs(Witness.color, "Witness"), rates, RoleId.Witness, null, true);
         witnessMarkTimer = Create(203001, Types.Neutral, "witnessMarkTimer", 30, 20, 90, 5, witnessSpawnRate);
         witnessWinCount = Create(203002, Types.Neutral, "witnessWinCount", 2, 1, 6, 1, witnessSpawnRate);
         witnessMeetingDie = Create(203003, Types.Neutral, "witnessMeetingDie", true, witnessSpawnRate);
         witnessSkipMeeting = Create(203004, Types.Neutral, "witnessSkipMeeting", true, witnessSpawnRate);
 
-        bandLeaderSpawnRate = Create(203200, Types.Neutral, Cs(BandLeader.color, "BandLeader"), rates, null, true);
+        bandLeaderSpawnRate = CreateRoleOption(203200, Types.Neutral, Cs(BandLeader.color, "BandLeader"), rates, RoleId.BandLeader, null, true);
         bandLeaderCreateCooldown = Create(203201, Types.Neutral, "bandLeaderCreateDistance", 5f, 2.5f, 30f, 0.5f, bandLeaderSpawnRate, format: "unitSeconds");
         bandLeaderKillCooldown = Create(203202, Types.Neutral, "bandLeaderKillCooldown", 20f, 2.5f, 60f, 2.5f, bandLeaderSpawnRate);
 
         onlyOneNeutralTeam = Create(200000, Types.Neutral, "onlyOneNeutralTeam", true, null, true);
 
-        jackalSpawnRate = Create(201300, Types.Neutral, Cs(Jackal.color, "Jackal"), rates, null, true);
+        jackalSpawnRate = CreateRoleOption(201300, Types.Neutral, Cs(Jackal.color, "Jackal"), rates, RoleId.Jackal, null, true);
         jackalChanceSwoop = Create(201301, Types.Neutral, Cs(Phantom.color, "jackalChanceSwoop"), rates, jackalSpawnRate);
         jackalSwooperCooldown = Create(201303, Types.Neutral, "jackalSwooperCooldown", 25f, 10f, 60f, 2.5f, jackalChanceSwoop);
         jackalSwooperDuration = Create(201304, Types.Neutral, "jackalSwooperDuration", 12.5f, 1f, 20f, 0.5f, jackalChanceSwoop);
@@ -1267,7 +1267,7 @@ public class CustomOptionHolder
         sidekickPromotesToJackal = Create(201313, Types.Neutral, "sidekickPromotesToJackal", false, jackalCanCreateSidekick);
         jackalPromotedFromSidekickCanCreateSidekick = Create(201314, Types.Neutral, "jackalPromotedFromSidekickCanCreateSidekick", true, sidekickPromotesToJackal);
 
-        pavlovsownerSpawnRate = Create(202500, Types.Neutral, Cs(Pavlovsdogs.color, "Pavlovsowner"), rates, null, true);
+        pavlovsownerSpawnRate = CreateRoleOption(202500, Types.Neutral, Cs(Pavlovsdogs.color, "Pavlovsowner"), rates, RoleId.Pavlovsowner, null, true);
         pavlovsownerKillCooldown = Create(202501, Types.Neutral, "killCooldown", 25f, 10f, 60f, 2.5f, pavlovsownerSpawnRate);
         pavlovsownerCreateDogCooldown = Create(202502, Types.Neutral, "pavlovsownerCreateDogCooldown", 25f, 10f, 60f, 2.5f, pavlovsownerSpawnRate);
         pavlovsownerCreateDogNum = Create(202503, Types.Neutral, "pavlovsownerCreateDogNum", 3f, 1f, 15f, 1f, pavlovsownerSpawnRate);
@@ -1283,7 +1283,7 @@ public class CustomOptionHolder
         pavlovsownerRampageKillCooldown = Create(202508, Types.Neutral, "pavlovsownerRampageKillCooldown", 15f, 5f, 60f, 2.5f, pavlovsownerRampage);
         pavlovsownerRampageDeathTime = Create(202509, Types.Neutral, "pavlovsownerRampageDeathTime", 60f, 30f, 180f, 2.5f, pavlovsownerRampageKillCooldown);
 
-        infectedSpawnRate = Create(201600, Types.Neutral, Cs(Infected.color, "Infected"), rates, null, true);
+        infectedSpawnRate = CreateRoleOption(201600, Types.Neutral, Cs(Infected.color, "Infected"), rates, RoleId.Infected, null, true);
         infectedKillCooldown = Create(201601, Types.Neutral, "killCooldown", 25f, 10f, 60f, 2.5f, infectedSpawnRate);
         infectedMaxPlayer = Create(201602, Types.Neutral, "infectedMaxPlayer", 3, 2, 15, 1, infectedSpawnRate);
         infectedActiveLimit = Create(201603, Types.Neutral, "infectedActiveLimit", 2, 2, 15, 1, infectedSpawnRate);
@@ -1292,18 +1292,18 @@ public class CustomOptionHolder
         infectedCanUseGuess = Create(201606, Types.Neutral, "infectedCanUseGuess", true, infectedSpawnRate);
         infectedGuessCount = Create(201607, Types.Neutral, "infectedGuessCount", 3, 1, 15, 1, infectedCanUseGuess);
 
-        arsonistSpawnRate = Create(201200, Types.Neutral, Cs(Arsonist.color, "Arsonist"), rates, null, true);
+        arsonistSpawnRate = CreateRoleOption(201200, Types.Neutral, Cs(Arsonist.color, "Arsonist"), rates, RoleId.Arsonist, null, true);
         arsonistCooldown = Create(201201, Types.Neutral, "arsonistCooldown", 12.5f, 5f, 60f, 2.5f, arsonistSpawnRate);
         arsonistDuration = Create(201202, Types.Neutral, "arsonistDuration", 0.25f, 0f, 10f, 0.125f, arsonistSpawnRate);
         arsonistIgniteCdRemoved = Create(201203, Types.Neutral, "arsonistIgniteCdRemoved", false, arsonistSpawnRate);
 
-        pelicanSpawnRate = Create(203100, Types.Neutral, Cs(Pelican.color, "Pelican"), rates, null, true);
+        pelicanSpawnRate = CreateRoleOption(203100, Types.Neutral, Cs(Pelican.color, "Pelican"), rates, RoleId.Pelican, null, true);
         pelicanCooldown = Create(203101, Types.Neutral, "pelicanCooldown", 25f, 2.5f, 60f, 2.5f, pelicanSpawnRate);
         pelicanReduceCooldown = Create(203102, Types.Neutral, "pelicanReduceCooldown", 20f, 2.5f, 60f, 2.5f, pelicanSpawnRate);
         pelicanCanUseVents = Create(203103, Types.Neutral, "canUseVents", true, pelicanSpawnRate);
         pelicanHasImpVision = Create(203104, Types.Neutral, "hasImpVision", true, pelicanSpawnRate);
 
-        phantomSpawnRate = Create(201500, Types.Neutral, Cs(Phantom.color, "Phantom"), rates, null, true);
+        phantomSpawnRate = CreateRoleOption(201500, Types.Neutral, Cs(Phantom.color, "Phantom"), rates, RoleId.Phantom, null, true);
         phantomKillCooldown = Create(201501, Types.Neutral, "killCooldown", 25f, 10f, 60f, 2.5f, phantomSpawnRate);
         phantomCooldown = Create(201502, Types.Neutral, "phantomCooldown", 20f, 10f, 60f, 2.5f, phantomSpawnRate);
         phantomDuration = Create(201503, Types.Neutral, "phantomDuration", 15f, 1f, 20f, 0.5f, phantomSpawnRate);
@@ -1311,25 +1311,25 @@ public class CustomOptionHolder
         phantomCanUseVents = Create(201505, Types.Neutral, "canUseVents", true, phantomSpawnRate);
         phantomHasImpVision = Create(201506, Types.Neutral, "hasImpVision", true, phantomSpawnRate);
 
-        werewolfSpawnRate = Create(202000, Types.Neutral, Cs(Werewolf.color, "Werewolf"), rates, null, true);
+        werewolfSpawnRate = CreateRoleOption(202000, Types.Neutral, Cs(Werewolf.color, "Werewolf"), rates, RoleId.Werewolf, null, true);
         werewolfRampageCooldown = Create(202001, Types.Neutral, "werewolfRampageCooldown", 25f, 10f, 60f, 2.5f, werewolfSpawnRate);
         werewolfRampageDuration = Create(202002, Types.Neutral, "werewolfRampageDuration", 15f, 0.5f, 20f, 0.5f, werewolfSpawnRate);
         werewolfKillCooldown = Create(202003, Types.Neutral, "werewolfKillCooldown", 3f, 1f, 60f, 0.5f, werewolfSpawnRate);
         werewolfCanUseVents = Create(202004, Types.Neutral, "canUseVents", ["optionOff", "werewolfCanUseVents1", "optionOn"], 1, werewolfSpawnRate);
 
-        juggernautSpawnRate = Create(202100, Types.Neutral, Cs(Juggernaut.color, "Juggernaut"), rates, null, true);
+        juggernautSpawnRate = CreateRoleOption(202100, Types.Neutral, Cs(Juggernaut.color, "Juggernaut"), rates, RoleId.Juggernaut, null, true);
         juggernautCooldown = Create(202101, Types.Neutral, "killCooldown", 25f, 2.5f, 60f, 2.5f, juggernautSpawnRate);
         juggernautHasImpVision = Create(202102, Types.Neutral, "hasImpVision", true, juggernautSpawnRate);
         juggernautCanUseVents = Create(201103, Types.Neutral, "canUseVents", true, juggernautSpawnRate);
         juggernautReducedkillEach = Create(201104, Types.Neutral, "juggernautReducedkillEach", 5f, 1f, 15f, 0.5f, juggernautSpawnRate);
 
-        vultureSpawnRate = Create(201700, Types.Neutral, Cs(Vulture.color, "Vulture"), rates, null, true);
+        vultureSpawnRate = CreateRoleOption(201700, Types.Neutral, Cs(Vulture.color, "Vulture"), rates, RoleId.Vulture, null, true);
         vultureCooldown = Create(201701, Types.Neutral, "vultureCooldown", 12.5f, 10f, 60f, 2.5f, vultureSpawnRate);
         vultureNumberToWin = Create(201702, Types.Neutral, "vultureNumberToWin", 3f, 1f, 15f, 1f, vultureSpawnRate);
         vultureCanUseVents = Create(201703, Types.Neutral, "canUseVents", true, vultureSpawnRate);
         vultureShowArrows = Create(201704, Types.Neutral, "vultureShowArrows", true, vultureSpawnRate);
 
-        lawyerSpawnRate = Create(201800, Types.Neutral, Cs(Lawyer.color, "Lawyer"), rates, null, true);
+        lawyerSpawnRate = CreateRoleOption(201800, Types.Neutral, Cs(Lawyer.color, "Lawyer"), rates, RoleId.Lawyer, null, true);
         lawyerTargetKnows = Create(201802, Types.Neutral, "lawyerTargetKnows", true, lawyerSpawnRate);
         lawyerVision = Create(201803, Types.Neutral, "lawyerVision", 1.5f, 0.25f, 3f, 0.25f, lawyerSpawnRate);
         lawyerKnowsRole = Create(201804, Types.Neutral, "lawyerKnowsRole", true, lawyerSpawnRate);
@@ -1337,7 +1337,7 @@ public class CustomOptionHolder
         lawyerStolenWin = Create(201806, Types.Neutral, "lawyerStolenWin", false, lawyerSpawnRate);
         lawyerTargetCanBeJester = Create(201807, Types.Neutral, "lawyerTargetCanBeJester", false, lawyerSpawnRate);
 
-        executionerSpawnRate = Create(201900, Types.Neutral, Cs(Executioner.color, "Executioner"), rates, null, true);
+        executionerSpawnRate = CreateRoleOption(201900, Types.Neutral, Cs(Executioner.color, "Executioner"), rates, RoleId.Executioner, null, true);
         executionerCanCallEmergency = Create(201901, Types.Neutral, "canCallEmergency", true, executionerSpawnRate);
         executionerPromotesToLawyer = Create(201902, Types.Neutral, "executionerPromotesToLawyer", true, executionerSpawnRate);
         executionerOnTargetDead = Create(201903, Types.Neutral, "executionerOnTargetDead", [Cs(Pursuer.color, "Pursuer"), Cs(Jester.color, "Jester"), Cs(Amnisiac.color, "Amnisiac"), "Crewmate"], 1, executionerSpawnRate);
@@ -1346,7 +1346,7 @@ public class CustomOptionHolder
         pursuerBlanksCooldown = Create(202701, Types.Neutral, "pursuerBlanksCooldown", 20f, 5f, 60f, 2.5f, lawyerSpawnRate);
         pursuerBlanksNumber = Create(202702, Types.Neutral, "pursuerBlanksNumber", 6f, 1f, 20f, 1f, lawyerSpawnRate);
 
-        doomsayerSpawnRate = Create(202200, Types.Neutral, Cs(Doomsayer.color, "Doomsayer"), rates, null, true);
+        doomsayerSpawnRate = CreateRoleOption(202200, Types.Neutral, Cs(Doomsayer.color, "Doomsayer"), rates, RoleId.Doomsayer, null, true);
         doomsayerCooldown = Create(202201, Types.Neutral, "doomsayerCooldown", 20f, 2.5f, 60f, 2.5f, doomsayerSpawnRate);
         doomsayerHasMultipleShotsPerMeeting = Create(202202, Types.Neutral, "doomsayerHasMultipleShotsPerMeeting", true, doomsayerSpawnRate);
         doomsayerOnlineTarger = Create(202203, Types.Neutral, "doomsayerOnlineTarger", false, doomsayerSpawnRate);
@@ -1355,7 +1355,7 @@ public class CustomOptionHolder
         doomsayerCanGuessNeutral = Create(202206, Types.Neutral, $"{"doomsayerCanGuess".Translate()} {Cs(Color.gray, "NeutralRolesText".Translate())}", true, doomsayerSpawnRate);
         doomsayerKillToWin = Create(202207, Types.Neutral, "doomsayerKillToWin", 3f, 1f, 10f, 1f, doomsayerSpawnRate);
 
-        schrodingersCatSpawnRate = Create(203300, Types.Neutral, Cs(SchrodingersCat.color, "SchrodingersCat"), rates, null, true);
+        schrodingersCatSpawnRate = CreateRoleOption(203300, Types.Neutral, Cs(SchrodingersCat.color, "SchrodingersCat"), rates, RoleId.SchrodingersCat, null, true);
         schrodingersCatIsGuessable = Create(203301, Types.Neutral, "schrodingersCatIsGuessable", ["optionOff", "schrodingersCatIsGuessable1", "optionOn"], 1, schrodingersCatSpawnRate);
         schrodingersCatCanKill = Create(203302, Types.Neutral, "schrodingersCatCanKill", true, schrodingersCatSpawnRate);
         schrodingersCatCooldown = Create(203303, Types.Neutral, "killCooldown", 20f, 2.5f, 60f, 2.5f, schrodingersCatCanKill);
@@ -1363,7 +1363,7 @@ public class CustomOptionHolder
         schrodingersCatTeamChanges = Create(203305, Types.Neutral, "schrodingersCatTeamChanges", true, schrodingersCatSpawnRate);
         schrodingersCatMaxChangeCount = Create(203306, Types.Neutral, "schrodingersCatMaxChangeCount", 3, 1, 15, 1, schrodingersCatTeamChanges);
 
-        akujoSpawnRate = Create(202300, Types.Neutral, Cs(Akujo.color, "Akujo"), rates, null, true);
+        akujoSpawnRate = CreateRoleOption(202300, Types.Neutral, Cs(Akujo.color, "Akujo"), rates, RoleId.Akujo, null, true);
         akujoTimeLimit = Create(202301, Types.Neutral, "akujoTimeLimit", 450f, 120f, 1200f, 30f, akujoSpawnRate);
         akujoForceKeeps = Create(202302, Types.Neutral, "akujoForceKeeps", false, akujoSpawnRate);
         akujoNumKeeps = Create(202303, Types.Neutral, "akujoNumKeeps", 1f, 0f, 5f, 1f, akujoSpawnRate);
@@ -1371,7 +1371,7 @@ public class CustomOptionHolder
         akujoHonmeiCannotFollowWin = Create(202305, Types.Neutral, "akujoHonmeiCannotFollowWin", true, akujoSpawnRate);
         akujoHonmeiOptimizeWin = Create(202306, Types.Neutral, "akujoHonmeiOptimizeWin", true, akujoSpawnRate);
 
-        thiefSpawnRate = Create(202400, Types.Neutral, Cs(Thief.color, "Thief"), rates, null, true);
+        thiefSpawnRate = CreateRoleOption(202400, Types.Neutral, Cs(Thief.color, "Thief"), rates, RoleId.Thief, null, true);
         thiefCooldown = Create(202401, Types.Neutral, "killCooldown", 25f, 5f, 120f, 2.5f, thiefSpawnRate);
         thiefCanKillSheriff = Create(202402, Types.Neutral, $"{"thiefCanKill".Translate()}{Cs(Sheriff.color, "Sheriff".Translate())}", true, thiefSpawnRate);
         thiefCanKillDeputy = Create(202403, Types.Neutral, $"{"thiefCanKill".Translate()}{Cs(Sheriff.color, "Deputy".Translate())}", true, thiefSpawnRate);
@@ -1382,7 +1382,7 @@ public class CustomOptionHolder
 
         //-------------------------- Crewmate Options 300000 -------------------------- //
 
-        guesserSpawnRate = Create(301000, Types.Crewmate, Cs(Vigilante.color, "Vigilante"), rates, null, true,
+        guesserSpawnRate = CreateRoleOption(301000, Types.Crewmate, Cs(Vigilante.color, "Vigilante"), rates, RoleId.Vigilante, null, true,
             isHidden: () => GuesserGM.Enabled);
         guesserNumberOfShots = Create(301001, Types.Crewmate, "guesserNumberOfShots", 3f, 1f, 15f, 1f, guesserSpawnRate,
             isHidden: () => GuesserGM.Enabled);
@@ -1391,7 +1391,7 @@ public class CustomOptionHolder
         guesserShowInfoInGhostChat = Create(301003, Types.Crewmate, "guesserShowInfoInGhostChat", true, guesserSpawnRate,
             isHidden: () => GuesserGM.Enabled);
 
-        sheriffSpawnRate = Create(301400, Types.Crewmate, Cs(Sheriff.color, "Sheriff"), rates, null, true);
+        sheriffSpawnRate = CreateRoleOption(301400, Types.Crewmate, Cs(Sheriff.color, "Sheriff"), rates, RoleId.Sheriff, null, true);
         sheriffCooldown = Create(301401, Types.Crewmate, "sheriffCooldown", 25f, 10f, 60f, 2.5f, sheriffSpawnRate);
         sheriffMisfireKills = Create(301402, Types.Crewmate, "sheriffMisfireKills",
             ["sheriffMisfireKills1", "sheriffMisfireKills2", "sheriffMisfireKills3"], sheriffSpawnRate);
@@ -1409,7 +1409,7 @@ public class CustomOptionHolder
         sheriffCanKillWitness = Create(301432, Types.Crewmate, $"{"sheriffCanKill".Translate()}{Cs(Witness.color, "Witness".Translate())}", true, sheriffCanKillNeutrals);
         sheriffCanKillThief = Create(301433, Types.Crewmate, $"{"sheriffCanKill".Translate()}{Cs(Thief.color, "Thief".Translate())}", true, sheriffCanKillNeutrals);
 
-        deputySpawnRate = Create(301700, Types.Crewmate, Cs(Sheriff.color, "Deputy"), rates, null);
+        deputySpawnRate = CreateRoleOption(301700, Types.Crewmate, Cs(Sheriff.color, "Deputy"), rates, RoleId.Deputy, null);
         deputyNumberOfHandcuffs = Create(301701, Types.Crewmate, "deputyNumberOfHandcuffs", 5f, 1f, 15f, 1f, deputySpawnRate);
         deputyHandcuffCooldown = Create(301702, Types.Crewmate, "deputyHandcuffCooldown", 20f, 10f, 60f, 2.5f, deputySpawnRate);
         deputyHandcuffDuration = Create(301703, Types.Crewmate, "deputyHandcuffDuration", 10f, 5f, 60f, 2.5f, deputySpawnRate);
@@ -1419,11 +1419,11 @@ public class CustomOptionHolder
         deputyKnowsSheriff = Create(301705, Types.Crewmate, "deputyKnowsSheriff", true, deputySpawnRate);
         deputyKeepsHandcuffs = Create(301706, Types.Crewmate, "deputyKeepsHandcuffs", true, deputyGetsPromoted);
 
-        jailorSpawnRate = Create(304100, Types.Crewmate, Cs(Jailor.color, "Jailor"), rates, null, true);
+        jailorSpawnRate = CreateRoleOption(304100, Types.Crewmate, Cs(Jailor.color, "Jailor"), rates, RoleId.Jailor, null, true);
         jailorCooldown = Create(304101, Types.Crewmate, "jailorCooldown", 20f, 10f, 60f, 2.5f, jailorSpawnRate);
         jailorUseCount = Create(304102, Types.Crewmate, "jailorUseCount", 3, 1, 15, 1, jailorSpawnRate);
 
-        mayorSpawnRate = Create(301100, Types.Crewmate, Cs(Mayor.color, "Mayor"), rates, null, true);
+        mayorSpawnRate = CreateRoleOption(301100, Types.Crewmate, Cs(Mayor.color, "Mayor"), rates, RoleId.Mayor, null, true);
         mayorMode = Create(301101, Types.Crewmate, "mayorMode", ["mayorMode0", "mayorMode1", "mayorMode2"], 2, mayorSpawnRate);
         mayorVote = Create(301102, Types.Crewmate, "mayorVote", 2, 1, 5, 1, mayorSpawnRate, false,
             isHidden: () => mayorMode.Selection == 2);
@@ -1445,17 +1445,17 @@ public class CustomOptionHolder
             isHidden: () => mayorMode.Selection == 1);
         mayorMeetingButton = Create(301109, Types.Crewmate, "mayorMeetingButton", false, mayorSpawnRate);
 
-        prosecutorSpawnRate = Create(303700, Types.Crewmate, Cs(Prosecutor.color, "Prosecutor"), rates, null, true);
+        prosecutorSpawnRate = CreateRoleOption(303700, Types.Crewmate, Cs(Prosecutor.color, "Prosecutor"), rates, RoleId.Prosecutor, null, true);
         prosecutorCanSeeVoteColors = Create(303701, Types.Crewmate, "mayorCanSeeVoteColors", true, prosecutorSpawnRate);
         prosecutorTasksNeededToSeeVoteColors = Create(303702, Types.Crewmate, "mayorTasksNeededToSeeVoteColors", 5f, 0f, 20f, 1f, prosecutorCanSeeVoteColors);
         prosecutorDiesOnIncorrectPros = Create(303703, Types.Crewmate, "prosecutorDiesOnIncorrectPros", true, prosecutorSpawnRate);
         prosecutorCanCallEmergency = Create(303704, Types.Crewmate, "canCallEmergency", true, prosecutorSpawnRate);
 
-        veteranSpawnRate = Create(302200, Types.Crewmate, Cs(Veteran.color, "Veteran"), rates, null, true);
+        veteranSpawnRate = CreateRoleOption(302200, Types.Crewmate, Cs(Veteran.color, "Veteran"), rates, RoleId.Veteran, null, true);
         veteranCooldown = Create(302201, Types.Crewmate, "veteranCooldown", 25f, 5f, 60f, 2.5f, veteranSpawnRate);
         veteranAlertDuration = Create(302202, Types.Crewmate, "veteranAlertDuration", 12.5f, 2.5f, 20f, 0.5f, veteranSpawnRate);
 
-        engineerSpawnRate = Create(301200, Types.Crewmate, Cs(Engineer.color, "Engineer"), rates, null, true);
+        engineerSpawnRate = CreateRoleOption(301200, Types.Crewmate, Cs(Engineer.color, "Engineer"), rates, RoleId.Engineer, null, true);
         engineerRemoteFix = Create(301201, Types.Crewmate, "engineerRemoteFix", true, engineerSpawnRate);
         engineerNumberOfFixes = Create(301202, Types.Crewmate, "engineerNumberOfFixes", 5f, 1f, 10f, 1f, engineerRemoteFix);
         engineerOneFixPerMeeting = Create(301203, Types.Crewmate, "engineerOneFixPerMeeting", true, engineerRemoteFix);
@@ -1464,18 +1464,18 @@ public class CustomOptionHolder
         engineerHighlightForImpostors = Create(301206, Types.Crewmate, "engineerHighlightForImpostors", true, engineerSpawnRate);
         engineerHighlightForTeamNeutral = Create(301207, Types.Crewmate, "engineerHighlightForTeamNeutral", true, engineerSpawnRate);
 
-        swapperSpawnRate = Create(302300, Types.Crewmate, Cs(Swapper.color, "Swapper"), rates, null, true);
+        swapperSpawnRate = CreateRoleOption(302300, Types.Crewmate, Cs(Swapper.color, "Swapper"), rates, RoleId.Swapper, null, true);
         swapperCanCallEmergency = Create(302301, Types.Crewmate, "canCallEmergency", true, swapperSpawnRate);
         swapperCanFixSabotages = Create(302302, Types.Crewmate, "swapperCanFixSabotages", true, swapperSpawnRate);
         swapperCanOnlySwapOthers = Create(302303, Types.Crewmate, "swapperCanOnlySwapOthers", false, swapperSpawnRate);
         swapperSwapsNumber = Create(302304, Types.Crewmate, "swapperSwapsNumber", 1f, 0f, 5f, 1f, swapperSpawnRate);
         swapperRechargeTasksNumber = Create(302305, Types.Crewmate, "swapperRechargeTasksNumber", 2f, 1f, 10f, 1f, swapperSpawnRate);
 
-        balancerSpawnRate = Create(303300, Types.Crewmate, Cs(Balancer.color, "Balancer"), rates, null, true);
+        balancerSpawnRate = CreateRoleOption(303300, Types.Crewmate, Cs(Balancer.color, "Balancer"), rates, RoleId.Balancer, null, true);
         balancerCount = Create(303301, Types.Crewmate, "balancerCount", 1, 1, 3, 1, balancerSpawnRate);
         balancerVoteTime = Create(303302, Types.Crewmate, "balancerVoteTime", 60, 15, 240, 15, balancerSpawnRate);
 
-        medicSpawnRate = Create(302000, Types.Crewmate, Cs(Medic.color, "Medic"), rates, null, true);
+        medicSpawnRate = CreateRoleOption(302000, Types.Crewmate, Cs(Medic.color, "Medic"), rates, RoleId.Medic, null, true);
         medicShowShielded = Create(302001, Types.Crewmate, "medicShowShielded",
             ["medicShowShielded.0", "medicShowShielded.1", "medicShowShielded.2"], 1, medicSpawnRate);
         medicBreakShield = Create(302002, Types.Crewmate, "medicBreakShield", true, medicSpawnRate);
@@ -1488,7 +1488,7 @@ public class CustomOptionHolder
         medicReportNameDuration = Create(302007, Types.Crewmate, "medicReportNameDuration", 5f, 0f, 60f, 2.5f, medicSpawnRate);
         medicReportColorDuration = Create(302008, Types.Crewmate, "medicReportColorDuration", 30f, 0f, 120f, 2.5f, medicSpawnRate);
 
-        detectiveSpawnRate = Create(301900, Types.Crewmate, Cs(Detective.color, "Detective"), rates, null, true);
+        detectiveSpawnRate = CreateRoleOption(301900, Types.Crewmate, Cs(Detective.color, "Detective"), rates, RoleId.Detective, null, true);
         detectiveAnonymousFootprints = Create(301901, Types.Crewmate, "detectiveAnonymousFootprints",
             ["optionOff", "detectiveAnonymousFootprints1", "optionOn"], 1, detectiveSpawnRate);
         detectiveFootprintIntervall = Create(301902, Types.Crewmate, "detectiveFootprintIntervall", 0.25f, 0.25f, 10f, 0.25f, detectiveSpawnRate);
@@ -1496,13 +1496,13 @@ public class CustomOptionHolder
         detectiveReportNameDuration = Create(301904, Types.Crewmate, "detectiveReportNameDuration", 10f, 0f, 60f, 2.5f, detectiveSpawnRate);
         detectiveReportColorDuration = Create(301905, Types.Crewmate, "detectiveReportColorDuration", 30f, 0f, 120f, 2.5f, detectiveSpawnRate);
 
-        dreamcatcherSpawnRate = Create(304200, Types.Crewmate, Cs(Dreamcatcher.color, "Dreamcatcher"), rates, null, true);
+        dreamcatcherSpawnRate = CreateRoleOption(304200, Types.Crewmate, Cs(Dreamcatcher.color, "Dreamcatcher"), rates, RoleId.Dreamcatcher, null, true);
         dreamcatcherDreamCooldown = Create(304201, Types.Crewmate, "dreamcatcherDreamCooldown", 20f, 5f, 60f, 2.5f, dreamcatcherSpawnRate);
         dreamcatcherDreamShieldOnce = Create(304202, Types.Crewmate, "dreamcatcherDreamShieldOnce", false, dreamcatcherSpawnRate);
         dreamcatcherDreamForceKill = Create(304203, Types.Crewmate, "dreamcatcherDreamForceKill", false, dreamcatcherSpawnRate);
         //dreamcatcherCheckDreamTargetAbility = Create(304203, Types.Crewmate, "dreamcatcherCheckDreamTargetAbility", false, dreamcatcherSpawnRate);
 
-        redemptorSpawnRate = Create(303900, Types.Crewmate, Cs(Redemptor.color, "Redemptor"), rates, null, true);
+        redemptorSpawnRate = CreateRoleOption(303900, Types.Crewmate, Cs(Redemptor.color, "Redemptor"), rates, RoleId.Redemptor, null, true);
         redemptorRevelation = Create(303901, Types.Crewmate, "redemptorRevelation", false, redemptorSpawnRate);
         redemptorRevelationCooldown = Create(303902, Types.Crewmate, "redemptorRevelationCooldown", 25f, 10f, 60f, 2.5f, redemptorRevelation);
         redemptorRevelationDuration = Create(303903, Types.Crewmate, "redemptorRevelationDuration", 5f, 1f, 15f, 0.5f, redemptorRevelation);
@@ -1511,22 +1511,22 @@ public class CustomOptionHolder
         redemptorPrayerDuration = Create(303906, Types.Crewmate, "redemptorPrayerDuration", 5f, 2f, 15f, 0.5f, redemptorPrayer);
         redemptorReviveDuration = Create(303907, Types.Crewmate, "redemptorReviveDuration", 1.5f, 0f, 15f, 0.5f, redemptorSpawnRate);
 
-        oracleSpawnRate = Create(304000, Types.Crewmate, Cs(Oracle.color, "Oracle"), rates, null, true);
+        oracleSpawnRate = CreateRoleOption(304000, Types.Crewmate, Cs(Oracle.color, "Oracle"), rates, RoleId.Oracle, null, true);
         oracleConfessCooldown = Create(304001, Types.Crewmate, "oracleConfessCooldown", 20f, 5f, 60f, 2.5f, oracleSpawnRate);
         oracleRevealAccuracyRate = Create(304002, Types.Crewmate, "oracleRevealAccuracyRate", 80, 0, 100, 10, oracleSpawnRate);
         oracleCanNotGuessConfess = Create(304003, Types.Crewmate, "oracleCanNotGuessConfess", false, oracleSpawnRate);
 
-        bodyGuardSpawnRate = Create(303400, Types.Crewmate, Cs(BodyGuard.color, "BodyGuard"), rates, null, true);
+        bodyGuardSpawnRate = CreateRoleOption(303400, Types.Crewmate, Cs(BodyGuard.color, "BodyGuard"), rates, RoleId.BodyGuard, null, true);
         bodyGuardResetTargetAfterMeeting = Create(303401, Types.Crewmate, "bodyGuardResetTargetAfterMeeting", true, bodyGuardSpawnRate);
         bodyGuardShowShielded = Create(303402, Types.Crewmate, "bodyGuardShowShielded", true, bodyGuardSpawnRate);
         bodyGuardFlash = Create(303403, Types.Crewmate, "bodyGuardFlash", true, bodyGuardSpawnRate);
 
-        seerSpawnRate = Create(302400, Types.Crewmate, Cs(Seer.color, "Seer"), rates, null, true);
+        seerSpawnRate = CreateRoleOption(302400, Types.Crewmate, Cs(Seer.color, "Seer"), rates, RoleId.Seer, null, true);
         seerMode = Create(302401, Types.Crewmate, "seerMode", ["seerMode1", "seerMode2", "seerMode3"], seerSpawnRate);
         seerLimitSoulDuration = Create(302402, Types.Crewmate, "seerLimitSoulDuration", false, seerSpawnRate);
         seerSoulDuration = Create(302403, Types.Crewmate, "seerSoulDuration", 30f, 0f, 120f, 2.5f, seerLimitSoulDuration);
 
-        hackerSpawnRate = Create(302500, Types.Crewmate, Cs(Hacker.color, "Hacker"), rates, null, true);
+        hackerSpawnRate = CreateRoleOption(302500, Types.Crewmate, Cs(Hacker.color, "Hacker"), rates, RoleId.Hacker, null, true);
         hackerCooldown = Create(302501, Types.Crewmate, "hackerCooldown", 15f, 5f, 60f, 2.5f, hackerSpawnRate);
         hackerHackeringDuration = Create(302502, Types.Crewmate, "hackerHackeringDuration", 10f, 2.5f, 60f, 2.5f, hackerSpawnRate);
         hackerOnlyColorType = Create(302503, Types.Crewmate, "hackerOnlyColorType", false, hackerSpawnRate);
@@ -1534,14 +1534,14 @@ public class CustomOptionHolder
         hackerRechargeTasksNumber = Create(302505, Types.Crewmate, "hackerRechargeTasksNumber", 2f, 1f, 5f, 1f, hackerSpawnRate);
         hackerNoMove = Create(302506, Types.Crewmate, "hackerNoMove", true, hackerSpawnRate);
 
-        trackerSpawnRate = Create(302600, Types.Crewmate, Cs(Tracker.color, "Tracker"), rates, null, true);
+        trackerSpawnRate = CreateRoleOption(302600, Types.Crewmate, Cs(Tracker.color, "Tracker"), rates, RoleId.Tracker, null, true);
         trackerUpdateIntervall = Create(302601, Types.Crewmate, "trackerUpdateIntervall", 0.5f, 0f, 30f, 0.5f, trackerSpawnRate);
         trackerResetTargetAfterMeeting = Create(302602, Types.Crewmate, "trackerResetTargetAfterMeeting ", false, trackerSpawnRate);
         trackerCanTrackCorpses = Create(302603, Types.Crewmate, "trackerCanTrackCorpses", true, trackerSpawnRate);
         trackerCorpsesTrackingCooldown = Create(302604, Types.Crewmate, "trackerCorpsesTrackingCooldown", 17.5f, 5f, 60f, 2.5f, trackerCanTrackCorpses);
         trackerCorpsesTrackingDuration = Create(302605, Types.Crewmate, "trackerCorpsesTrackingDuration", 7.5f, 2.5f, 30f, 2.5f, trackerCanTrackCorpses);
 
-        snitchSpawnRate = Create(302700, Types.Crewmate, Cs(Snitch.color, "Snitch"), rates, null, true);
+        snitchSpawnRate = CreateRoleOption(302700, Types.Crewmate, Cs(Snitch.color, "Snitch"), rates, RoleId.Snitch, null, true);
         snitchRevealTaskReduction = Create(302701, Types.Crewmate, "snitchRevealTaskReduction", 1, 0, 5, 1, snitchSpawnRate);
         snitchLeftTasksForReveal = Create(302702, Types.Crewmate, "snitchLeftTasksForReveal", 1, 0, 5, 1, snitchSpawnRate);
         snitchSeeMeeting = Create(302703, Types.Crewmate, "snitchSeeMeeting", true, snitchSpawnRate);
@@ -1551,7 +1551,7 @@ public class CustomOptionHolder
         snitchTeamNeutralUseDifferentArrowColor = Create(302706, Types.Crewmate, "snitchTeamNeutralUseDifferentArrowColor", true, snitchIncludeNeutralTeam);
         snitchCanGuessIfTasksDone = Create(302707, Types.Crewmate, "snitchCanGuessIfTasksDone", false, snitchSpawnRate);
 
-        prophetSpawnRate = Create(303600, Types.Crewmate, Cs(Prophet.color, "Prophet"), rates, null, true);
+        prophetSpawnRate = CreateRoleOption(303600, Types.Crewmate, Cs(Prophet.color, "Prophet"), rates, RoleId.Prophet, null, true);
         prophetCooldown = Create(303601, Types.Crewmate, "prophetCooldown", 20f, 5f, 60f, 2.5f, prophetSpawnRate);
         prophetNumExamines = Create(303602, Types.Crewmate, "prophetNumExamines", 4, 1, 10, 1, prophetSpawnRate);
         prophetCanCallEmergency = Create(303603, Types.Crewmate, "canCallEmergency", true, prophetSpawnRate);
@@ -1562,11 +1562,11 @@ public class CustomOptionHolder
         prophetEvilNeutralAsRed = Create(303608, Types.Crewmate, "prophetEvilNeutralAsRed", true, prophetSpawnRate);
         prophetKillNeutralAsRed = Create(303609, Types.Crewmate, "prophetKillNeutralAsRed", true, prophetSpawnRate);
 
-        infoSleuthSpawnRate = Create(303800, Types.Crewmate, Cs(InfoSleuth.color, "InfoSleuth"), rates, null, true);
+        infoSleuthSpawnRate = CreateRoleOption(303800, Types.Crewmate, Cs(InfoSleuth.color, "InfoSleuth"), rates, RoleId.InfoSleuth, null, true);
         infoSleuthInfoType = Create(303801, Types.Crewmate, "infoSleuthInfoType",
             ["infoSleuthInfoType1", "infoSleuthInfoType2", "infoSleuthInfoType3"], 2, infoSleuthSpawnRate);
 
-        alchemystSpawnRate = Create(303100, Types.Crewmate, Cs(Alchemyst.color, "Alchemyst"), rates, null, true);
+        alchemystSpawnRate = CreateRoleOption(303100, Types.Crewmate, Cs(Alchemyst.color, "Alchemyst"), rates, RoleId.Alchemyst, null, true);
         alchemystCooldown = Create(303101, Types.Crewmate, "alchemystCooldown", 7.5f, 2.5f, 120f, 2.5f, alchemystSpawnRate);
         alchemystDuration = Create(303102, Types.Crewmate, "alchemystDuration", 0.5f, 0f, 15f, 0.5f, alchemystSpawnRate);
         alchemystOneTimeUse = Create(303103, Types.Crewmate, "alchemystOneTimeUse", false, alchemystSpawnRate);
@@ -1574,7 +1574,7 @@ public class CustomOptionHolder
         alchemystRequiredUses = Create(304105, Types.Crewmate, "alchemystRequiredUses", 3f, 1f, 5f, 1f, alchemystSpawnRate);
         alchemystKillCooldown = Create(304106, Types.Crewmate, "alchemystKillCooldown", 25f, 5f, 60f, 2.5f, alchemystSpawnRate);
 
-        trapperSpawnRate = Create(303500, Types.Crewmate, Cs(Trapper.color, "Trapper"), rates, null, true);
+        trapperSpawnRate = CreateRoleOption(303500, Types.Crewmate, Cs(Trapper.color, "Trapper"), rates, RoleId.Trapper, null, true);
         trapperCooldown = Create(303501, Types.Crewmate, "trapperCooldown", 20f, 5f, 120f, 2.5f, trapperSpawnRate);
         trapperMaxCharges = Create(303502, Types.Crewmate, "trapperMaxCharges", 5f, 1f, 15f, 1f, trapperSpawnRate);
         trapperRechargeTasksNumber = Create(303503, Types.Crewmate, "trapperRechargeTasksNumber", 2f, 1f, 15f, 1f, trapperSpawnRate);
@@ -1582,7 +1582,7 @@ public class CustomOptionHolder
         trapperInfoType = Create(303505, Types.Crewmate, "trapperInfoType", ["Role", "trapperInfoType2", "Name"], 1, trapperSpawnRate);
         trapperTrapDuration = Create(303506, Types.Crewmate, "trapperTrapDuration", 5f, 1f, 15f, 0.5f, trapperSpawnRate);
 
-        spySpawnRate = Create(302800, Types.Crewmate, Cs(Spy.color, "Spy"), rates, null, true,
+        spySpawnRate = CreateRoleOption(302800, Types.Crewmate, Cs(Spy.color, "Spy"), rates, RoleId.Spy, null, true,
             isHidden: () => isDraftMode.GetBool());
         spyEvilCanKillSpy = Create(302805, Types.Crewmate, "spyEvilCanShootSpy", false, spySpawnRate);
         spyCanDieToSheriff = Create(302801, Types.Crewmate, "spyCanDieToSheriff", false, spySpawnRate);
@@ -1590,14 +1590,14 @@ public class CustomOptionHolder
         spyCanEnterVents = Create(302803, Types.Crewmate, "canUseVents", true, spySpawnRate);
         spyHasImpostorVision = Create(302804, Types.Crewmate, "hasImpVision", true, spySpawnRate);
 
-        portalmakerSpawnRate = Create(302900, Types.Crewmate, Cs(Portalmaker.color, "Portalmaker"), rates, null, true);
+        portalmakerSpawnRate = CreateRoleOption(302900, Types.Crewmate, Cs(Portalmaker.color, "Portalmaker"), rates, RoleId.Portalmaker, null, true);
         portalmakerCooldown = Create(302901, Types.Crewmate, "portalmakerCooldown", 15f, 10f, 60f, 2.5f, portalmakerSpawnRate);
         portalmakerUsePortalCooldown = Create(302902, Types.Crewmate, "portalmakerUsePortalCooldown", 15f, 10f, 60f, 2.5f, portalmakerSpawnRate);
         portalmakerLogOnlyColorType = Create(302903, Types.Crewmate, "portalmakerLogOnlyColorType", true, portalmakerSpawnRate);
         portalmakerLogHasTime = Create(302904, Types.Crewmate, "portalmakerLogHasTime", true, portalmakerSpawnRate);
         portalmakerCanPortalFromAnywhere = Create(302905, Types.Crewmate, "portalmakerCanPortalFromAnywhere", true, portalmakerSpawnRate);
 
-        securityGuardSpawnRate = Create(303000, Types.Crewmate, Cs(SecurityGuard.color, "SecurityGuard"), rates, null, true);
+        securityGuardSpawnRate = CreateRoleOption(303000, Types.Crewmate, Cs(SecurityGuard.color, "SecurityGuard"), rates, RoleId.SecurityGuard, null, true);
         securityGuardCooldown = Create(303001, Types.Crewmate, "securityGuardCooldown", 15f, 10f, 60f, 2.5f, securityGuardSpawnRate);
         securityGuardTotalScrews = Create(303002, Types.Crewmate, "securityGuardTotalScrews", 6f, 1f, 15f, 1f, securityGuardSpawnRate);
         securityGuardCamPrice = Create(303003, Types.Crewmate, "securityGuardCamPrice", 2f, 1f, 15f, 1f, securityGuardSpawnRate);
@@ -1607,7 +1607,7 @@ public class CustomOptionHolder
         securityGuardCamRechargeTasksNumber = Create(303007, Types.Crewmate, "securityGuardCamRechargeTasksNumber", 3f, 1f, 10f, 1f, securityGuardSpawnRate);
         securityGuardNoMove = Create(303008, Types.Crewmate, "securityGuardNoMove", true, securityGuardSpawnRate);
 
-        jumperSpawnRate = Create(303200, Types.Crewmate, Cs(Jumper.color, "Jumper"), rates, null, true);
+        jumperSpawnRate = CreateRoleOption(303200, Types.Crewmate, Cs(Jumper.color, "Jumper"), rates, RoleId.Jumper, null, true);
         jumperJumpTime = Create(303201, Types.Crewmate, "jumperJumpTime", 10f, 0f, 60f, 2.5f, jumperSpawnRate);
         jumperMaxCharges = Create(303202, Types.Crewmate, "jumperMaxCharges", 3, 0, 10, 1, jumperSpawnRate);
         jumperResetPlaceAfterMeeting = Create(303203, Types.Crewmate, "jumperResetPlaceAfterMeeting", false, jumperSpawnRate);
@@ -1617,7 +1617,7 @@ public class CustomOptionHolder
 
         modifiersAreHidden = Create(400000, Types.Modifier, Cs(Color.yellow, "modifiersAreHidden"), false, null, true);
 
-        modifierLover = Create(401600, Types.Modifier, Cs(Lovers.color, "Lover"), rates, null, true);
+        modifierLover = CreateRoleOption(401600, Types.Modifier, Cs(Lovers.color, "Lover"), rates, RoleId.Lover, null, true);
         lovesCanBeGuessed = Create(400010, Types.Modifier, "modifierCanBeGuessed", true, modifierLover, isHidden: () => !AllowGuessModifier.GetBool());
         modifierLoverImpLoverRate = Create(401601, Types.Modifier, "modifierLoverImpLoverRate", rates, 5, modifierLover);
         modifierLoverNeutraValid = Create(401602, Types.Modifier, "modifierLoverNeutraValid", true, modifierLoverImpLoverRate);
@@ -1644,7 +1644,7 @@ public class CustomOptionHolder
         avengerTargetWasExiled = Create(401660, Types.Modifier, "avengerTargetWasExiled",
             ["DeathReason.Suicide", GetString("avengerTargetWasDead.1"), GetString("avengerTargetWasDead.2"), GetString(Cs(Jester.color, "Jester")), GetString(Cs(Amnisiac.color, "Amnisiac")), GetString(Cs(Survivor.color, "Survivor"))], 3, modifierLoverAvengerChance);
 
-        modifierAssassin = Create(100000, Types.Modifier, Cs(Assassin.color, "modifierAssassin"), rates, null, true,
+        modifierAssassin = CreateRoleOption(100000, Types.Modifier, Cs(Assassin.color, "modifierAssassin"), rates, RoleId.Assassin, null, true,
             isHidden: () => GuesserGM.Enabled);
         modifierAssassinQuantity = Create(100001, Types.Modifier, "modifierAssassinQuantity", ratesCount, modifierAssassin,
             isHidden: () => GuesserGM.Enabled);
@@ -1657,15 +1657,15 @@ public class CustomOptionHolder
         modifierAssassinKillsThroughShield = Create(100007, Types.Modifier, "modifierAssassinKillsThroughShield", false, modifierAssassin,
             isHidden: () => GuesserGM.Enabled);
 
-        modifierDisperser = Create(401000, Types.Modifier, Cs(Palette.ImpostorRed, "Disperser"), rates, null, true);
+        modifierDisperser = CreateRoleOption(401000, Types.Modifier, Cs(Palette.ImpostorRed, "Disperser"), rates, RoleId.Disperser, null, true);
         disperserCanBeGuessed = Create(400011, Types.Modifier, "modifierCanBeGuessed", true, modifierDisperser, isHidden: () => !AllowGuessModifier.GetBool());
         modifierDisperserDispersesToVent = Create(401001, Types.Modifier, "modifierDisperserDispersesToVent", true, modifierDisperser);
 
-        modifierPoucher = Create(403700, Types.Modifier, Cs(Palette.ImpostorRed, "Poucher"), rates, null, true, null,
+        modifierPoucher = CreateRoleOption(403700, Types.Modifier, Cs(Palette.ImpostorRed, "Poucher"), rates, RoleId.PoucherModifier, null, true, null,
             onChange: (x) => { if (poucherSpawnRate.Selection > 0) poucherSpawnRate.updateSelection(0); });
         poucherCanBeGuessed = Create(400012, Types.Modifier, "modifierCanBeGuessed", true, modifierPoucher, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierProfessional = Create(403900, Types.Modifier, Cs(Palette.ImpostorRed, "Professional"), rates, null, true, null,
+        modifierProfessional = CreateRoleOption(403900, Types.Modifier, Cs(Palette.ImpostorRed, "Professional"), rates, RoleId.ProfessionalModifier, null, true, null,
             onChange: (x) => { if (professionalSpawnRate.Selection > 0) professionalSpawnRate.updateSelection(0); });
         professionalCanBeGuessed = Create(400013, Types.Modifier, "modifierCanBeGuessed", true, modifierProfessional, isHidden: () => !AllowGuessModifier.GetBool());
         modifierProfessionalWhoCanSeeBodies = Create(403901, Types.Modifier, "professionalWhoCanSeeBodies",
@@ -1674,103 +1674,103 @@ public class CustomOptionHolder
         modifierProfessionalBaitKiller = Create(403902, Types.Modifier, "professionalBaitKiller", true, modifierProfessional,
             onChange: (x) => { if (professionalBaitKiller.Selection != x.Selection) professionalBaitKiller.updateSelection(x.Selection); });
 
-        modifierSpecoality = Create(403500, Types.Modifier, Cs(Palette.ImpostorRed, "Specoality"), rates, null, true);
+        modifierSpecoality = CreateRoleOption(403500, Types.Modifier, Cs(Palette.ImpostorRed, "Specoality"), rates, RoleId.Specoality, null, true);
         specoalityCanBeGuessed = Create(400014, Types.Modifier, "modifierCanBeGuessed", true, modifierSpecoality, isHidden: () => !AllowGuessModifier.GetBool());
         modifierSpecoalityIsGlobal = Create(403501, Types.Modifier, "modifierSpecoalityIsGlobal", false, modifierSpecoality);
 
-        modifierVortox = Create(403800, Types.Modifier, Cs(Vortox.color, "Vortox"), rates, null, true);
+        modifierVortox = CreateRoleOption(403800, Types.Modifier, Cs(Vortox.color, "Vortox"), rates, RoleId.Vortox, null, true);
         vortoxCanBeGuessed = Create(400015, Types.Modifier, "modifierCanBeGuessed", true, modifierVortox, isHidden: () => !AllowGuessModifier.GetBool());
         modifierVortoxReversal = Create(403801, Types.Modifier, "modifierVortoxReversal", true, modifierVortox);
         modifierVortoxSkipMeeting = Create(403802, Types.Modifier, "modifierVortoxSkipMeeting", true, modifierVortox);
         modifierVortoxSkipNum = Create(403803, Types.Modifier, "modifierVortoxSkipNum", 4, 1, 10, 1, modifierVortoxSkipMeeting);
 
-        modifierLastImpostor = Create(401100, Types.Modifier, Cs(Palette.ImpostorRed, "LastImpostor"), false, null, true);
+        modifierLastImpostor = CreateRoleOption(401100, Types.Modifier, Cs(Palette.ImpostorRed, "LastImpostor"), false, RoleId.LastImpostor, null, true);
         modifierLastImpostorDeduce = Create(401101, Types.Modifier, "modifierLastImpostorDeduce", 5f, 2.5f, 15f, 2.5f, modifierLastImpostor);
 
-        modifierBloody = Create(401200, Types.Modifier, Cs(Color.yellow, "Bloody"), rates, null, true);
+        modifierBloody = CreateRoleOption(401200, Types.Modifier, Cs(Color.yellow, "Bloody"), rates, RoleId.Bloody, null, true);
         bloodyCanBeGuessed = Create(400016, Types.Modifier, "modifierCanBeGuessed", true, modifierBloody, isHidden: () => !AllowGuessModifier.GetBool());
         modifierBloodyQuantity = Create(401201, Types.Modifier, Cs(Color.yellow, "modifierBloodyQuantity"), ratesCount, modifierBloody);
         modifierBloodyDuration = Create(401202, Types.Modifier, "modifierBloodyDuration", 10f, 3f, 60f, 0.5f, modifierBloody);
 
-        modifierAntiTeleport = Create(401300, Types.Modifier, Cs(Color.yellow, "AntiTeleport"), rates, null, true);
+        modifierAntiTeleport = CreateRoleOption(401300, Types.Modifier, Cs(Color.yellow, "AntiTeleport"), rates, RoleId.AntiTeleport, null, true);
         modifierAntiTeleportQuantity = Create(401301, Types.Modifier, Cs(Color.yellow, "modifierAntiTeleportQuantity"), ratesCount, modifierAntiTeleport);
 
-        modifierTieBreaker = Create(401400, Types.Modifier, Cs(Color.yellow, "TieBreaker"), rates, null, true);
+        modifierTieBreaker = CreateRoleOption(401400, Types.Modifier, Cs(Color.yellow, "TieBreaker"), rates, RoleId.Tiebreaker, null, true);
         tieCanBeGuessed = Create(400017, Types.Modifier, "modifierCanBeGuessed", true, modifierTieBreaker, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierBait = Create(401500, Types.Modifier, Cs(Color.yellow, "Bait"), rates, null, true);
+        modifierBait = CreateRoleOption(401500, Types.Modifier, Cs(Color.yellow, "Bait"), rates, RoleId.Bait, null, true);
         baitCanBeGuessed = Create(400018, Types.Modifier, "modifierCanBeGuessed", true, modifierBait, isHidden: () => !AllowGuessModifier.GetBool());
         modifierBaitSwapCrewmate = Create(401501, Types.Modifier, "modifierBaitSwapCrewmate", false, modifierBait);
         modifierBaitReportDelayMin = Create(401502, Types.Modifier, "modifierBaitReportDelayMin", 0f, 0f, 10f, 0.125f, modifierBait);
         modifierBaitReportDelayMax = Create(401503, Types.Modifier, "modifierBaitReportDelayMax", 0.5f, 0f, 10f, 0.5f, modifierBait);
         modifierBaitShowKillFlash = Create(401504, Types.Modifier, "modifierBaitShowKillFlash", true, modifierBait);
 
-        modifierAftermath = Create(403600, Types.Modifier, Cs(Color.yellow, "Aftermath"), rates, null, true);
+        modifierAftermath = CreateRoleOption(403600, Types.Modifier, Cs(Color.yellow, "Aftermath"), rates, RoleId.Aftermath, null, true);
         aftermathCanBeGuessed = Create(400019, Types.Modifier, "modifierCanBeGuessed", true, modifierAftermath, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierSunglasses = Create(401700, Types.Modifier, Cs(Color.yellow, "Sunglasses"), rates, null, true);
+        modifierSunglasses = CreateRoleOption(401700, Types.Modifier, Cs(Color.yellow, "Sunglasses"), rates, RoleId.Sunglasses, null, true);
         modifierSunglassesQuantity = Create(401701, Types.Modifier, Cs(Color.yellow, "modifierSunglassesQuantity"), ratesCount, modifierSunglasses);
         sunglassesCanBeGuesser = Create(400020, Types.Modifier, "modifierCanBeGuessed", true, modifierSunglasses, isHidden: () => !AllowGuessModifier.GetBool());
         modifierSunglassesVision = Create(401702, Types.Modifier, "modifierSunglassesVision", ["-10%", "-20%", "-30%", "-40%", "-50%"], modifierSunglasses);
 
-        modifierTorch = Create(401800, Types.Modifier, Cs(Color.yellow, "Torch"), rates, null, true);
+        modifierTorch = CreateRoleOption(401800, Types.Modifier, Cs(Color.yellow, "Torch"), rates, RoleId.Torch, null, true);
         modifierTorchQuantity = Create(401801, Types.Modifier, Cs(Color.yellow, "modifierTorchQuantity"), ratesCount, modifierTorch);
         torchCanBeGuessed = Create(400021, Types.Modifier, "modifierCanBeGuessed", true, modifierTorch, isHidden: () => !AllowGuessModifier.GetBool());
         modifierTorchVision = Create(401802, Types.Modifier, "modifierTorchVision", 1.5f, 1f, 3f, 0.125f, modifierTorch);
 
-        modifierFlash = Create(401900, Types.Modifier, Cs(Color.yellow, "Flash"), rates, null, true);
+        modifierFlash = CreateRoleOption(401900, Types.Modifier, Cs(Color.yellow, "Flash"), rates, RoleId.Flash, null, true);
         modifierFlashQuantity = Create(401901, Types.Modifier, Cs(Color.yellow, "modifierFlashQuantity"), ratesCount, modifierFlash);
         modifierFlashSpeed = Create(401902, Types.Modifier, "modifierFlashSpeed", 1.25f, 1f, 3f, 0.125f, modifierFlash);
 
-        modifierMultitasker = Create(402000, Types.Modifier, Cs(Color.yellow, "Multitasker"), rates, null, true);
+        modifierMultitasker = CreateRoleOption(402000, Types.Modifier, Cs(Color.yellow, "Multitasker"), rates, RoleId.Multitasker, null, true);
         modifierMultitaskerQuantity = Create(402001, Types.Modifier, Cs(Color.yellow, "modifierMultitaskerQuantity"), ratesCount, modifierMultitasker);
         multitaskerCanBeGuessed = Create(400022, Types.Modifier, "modifierCanBeGuessed", true, modifierMultitasker, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierMini = Create(402100, Types.Modifier, Cs(Color.yellow, "Mini"), rates, null, true);
+        modifierMini = CreateRoleOption(402100, Types.Modifier, Cs(Color.yellow, "Mini"), rates, RoleId.Mini, null, true);
         modifierMiniGrowingUpDuration = Create(402101, Types.Modifier, "modifierMiniGrowingUpDuration", 400f, 100f, 1500f, 25f, modifierMini);
         modifierMiniGrowingUpInMeeting = Create(402102, Types.Modifier, "modifierMiniGrowingUpInMeeting", true, modifierMini);
 
-        modifierGiant = Create(402200, Types.Modifier, Cs(Color.yellow, "Giant"), rates, null, true);
+        modifierGiant = CreateRoleOption(402200, Types.Modifier, Cs(Color.yellow, "Giant"), rates, RoleId.Giant, null, true);
         modifierGiantSpped = Create(402201, Types.Modifier, "modifierGiantSpped", 0.75f, 0.5f, 1.5f, 0.05f, modifierGiant);
 
-        modifierIndomitable = Create(402300, Types.Modifier, Cs(Color.yellow, "Indomitable"), rates, null, true);
+        modifierIndomitable = CreateRoleOption(402300, Types.Modifier, Cs(Color.yellow, "Indomitable"), rates, RoleId.Indomitable, null, true);
 
-        modifierBlind = Create(402400, Types.Modifier, Cs(Color.yellow, "Blind"), rates, null, true);
+        modifierBlind = CreateRoleOption(402400, Types.Modifier, Cs(Color.yellow, "Blind"), rates, RoleId.Blind, null, true);
 
-        modifierWatcher = Create(402500, Types.Modifier, Cs(Color.yellow, "Watcher"), rates, null, true);
+        modifierWatcher = CreateRoleOption(402500, Types.Modifier, Cs(Color.yellow, "Watcher"), rates, RoleId.Watcher, null, true);
         watcherCanBeGuessed = Create(400023, Types.Modifier, "modifierCanBeGuessed", true, modifierWatcher, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierRadar = Create(402600, Types.Modifier, Cs(Color.yellow, "Radar"), rates, null, true);
+        modifierRadar = CreateRoleOption(402600, Types.Modifier, Cs(Color.yellow, "Radar"), rates, RoleId.Radar, null, true);
         radarCanBeGuessed = Create(400024, Types.Modifier, "modifierCanBeGuessed", true, modifierRadar, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierTunneler = Create(402700, Types.Modifier, Cs(Color.yellow, "Tunneler"), rates, null, true);
+        modifierTunneler = CreateRoleOption(402700, Types.Modifier, Cs(Color.yellow, "Tunneler"), rates, RoleId.Tunneler, null, true);
         tunnelerCanBeGuessed = Create(400025, Types.Modifier, "modifierCanBeGuessed", true, modifierTunneler, isHidden: () => !AllowGuessModifier.GetBool());
         modifierTunnelerNoTask = Create(402701, Types.Modifier, "modifierTunnelerNoTask", false, modifierTunneler);
 
-        modifierButtonBarry = Create(402800, Types.Modifier, Cs(Color.yellow, "ButtonBarry"), rates, null, true);
+        modifierButtonBarry = CreateRoleOption(402800, Types.Modifier, Cs(Color.yellow, "ButtonBarry"), rates, RoleId.ButtonBarry, null, true);
         buttonBarryCanBeGuessed = Create(400026, Types.Modifier, "modifierCanBeGuessed", true, modifierButtonBarry, isHidden: () => !AllowGuessModifier.GetBool());
         modifierButtonSabotageRemoteMeetings = Create(402801, Types.Modifier, "modifierButtonSabotageRemoteMeetings", true, modifierButtonBarry);
         buttonBarryCanBeJester = Create(402802, Types.Modifier, "buttonBarryCanBeJester", false, modifierButtonBarry);
 
-        modifierSlueth = Create(402900, Types.Modifier, Cs(Color.yellow, "Slueth"), rates, null, true);
+        modifierSlueth = CreateRoleOption(402900, Types.Modifier, Cs(Color.yellow, "Slueth"), rates, RoleId.Slueth, null, true);
         sluethCanBeGuessed = Create(400027, Types.Modifier, "modifierCanBeGuessed", true, modifierSlueth, isHidden: () => !AllowGuessModifier.GetBool());
 
-        modifierCursed = Create(403000, Types.Modifier, Cs(Color.yellow, "Cursed"), rates, null, true);
+        modifierCursed = CreateRoleOption(403000, Types.Modifier, Cs(Color.yellow, "Cursed"), rates, RoleId.Cursed, null, true);
         cursedCanBeGuessed = Create(400028, Types.Modifier, "modifierCanBeGuessed", true, modifierCursed, isHidden: () => !AllowGuessModifier.GetBool());
         modifierHideCursed = Create(403001, Types.Modifier, "modifierShowCursed", false, modifierCursed);
 
-        modifierVip = Create(403100, Types.Modifier, Cs(Color.yellow, "Vip"), rates, null, true);
+        modifierVip = CreateRoleOption(403100, Types.Modifier, Cs(Color.yellow, "Vip"), rates, RoleId.Vip, null, true);
         modifierVipQuantity = Create(403101, Types.Modifier, Cs(Color.yellow, "modifierVipQuantity"), ratesCount, modifierVip);
         vipCanBeGuessed = Create(400029, Types.Modifier, "modifierCanBeGuessed", true, modifierVip, isHidden: () => !AllowGuessModifier.GetBool());
         modifierVipShowColor = Create(403102, Types.Modifier, "modifierVipShowColor", true, modifierVip);
 
-        modifierChameleon = Create(403300, Types.Modifier, Cs(Color.yellow, "Chameleon"), rates, null, true);
+        modifierChameleon = CreateRoleOption(403300, Types.Modifier, Cs(Color.yellow, "Chameleon"), rates, RoleId.Chameleon, null, true);
         modifierChameleonQuantity = Create(403301, Types.Modifier, Cs(Color.yellow, "modifierChameleonQuantity"), ratesCount, modifierChameleon);
         modifierChameleonHoldDuration = Create(403302, Types.Modifier, "modifierChameleonHoldDuration", 3f, 1f, 10f, 0.5f, modifierChameleon);
         modifierChameleonFadeDuration = Create(403303, Types.Modifier, "modifierChameleonFadeDuration", 1f, 0.25f, 10f, 0.25f, modifierChameleon);
         modifierChameleonMinVisibility = Create(403304, Types.Modifier, "modifierChameleonMinVisibility", ["0%", "10%", "20%", "30%", "40%", "50%"], modifierChameleon);
 
-        modifierShifter = Create(403400, Types.Modifier, Cs(Color.yellow, "Shifter"), rates, null, true);
+        modifierShifter = CreateRoleOption(403400, Types.Modifier, Cs(Color.yellow, "Shifter"), rates, RoleId.Shifter, null, true);
         shifterCanBeGuessed = Create(400030, Types.Modifier, "modifierCanBeGuessed", true, modifierShifter, isHidden: () => !AllowGuessModifier.GetBool());
         modifierShiftNeutral = Create(403401, Types.Modifier, "modifierShiftNeutral", false, modifierShifter);
         modifierShiftALLNeutral = Create(403402, Types.Modifier, "modifierShiftALLNeutral", false, modifierShiftNeutral);
@@ -1778,22 +1778,22 @@ public class CustomOptionHolder
 
         //-------------------------- Ghost Role 50000 - 59999 -------------------------- //
 
-        clogSpawnRate = Create(500400, Types.GhostRole, Cs(Clog.color, "ClogOptions"), rates, null, true);
+        clogSpawnRate = CreateRoleOption(500400, Types.GhostRole, Cs(Clog.color, "ClogOptions"), rates, RoleId.Clog, null, true);
         clogGhostCooldown = Create(500401, Types.GhostRole, "clogGhostCooldown", 15f, 5f, 120f, 2.5f, clogSpawnRate);
         clogGhostDuration = Create(500402, Types.GhostRole, "clogGhostDuration", 12f, 5f, 30f, 0.5f, clogSpawnRate);
         clogGhostRange = Create(500403, Types.GhostRole, "clogGhostRange", 1f, 0.5f, 3f, 0.125f, clogSpawnRate, format: "unitMeters");
         clogUseNum = Create(500404, Types.GhostRole, "clogUseNum", 3, 1, 20, 1, clogSpawnRate);
         clogOnlyUsedOnce = Create(500405, Types.GhostRole, "clogOnlyUsedOnce", true, clogSpawnRate);
 
-        specterSpawnRate = Create(500200, Types.GhostRole, Cs(Specter.color, "SpecterOption"), rates, null, true);
+        specterSpawnRate = CreateRoleOption(500200, Types.GhostRole, Cs(Specter.color, "SpecterOption"), rates, RoleId.Specter, null, true);
         specterDuration = Create(500201, Types.GhostRole, "specterDuration", 1.5f, 0.25f, 5f, 0.25f, specterSpawnRate);
         specterResetRole = Create(500202, Types.GhostRole, "amnisiacResetRole", true, specterSpawnRate);
         specterAfterMeetingTakeRole = Create(500203, Types.GhostRole, "specterAfterMeetingTakeRole", false, specterSpawnRate);
         specterAfterMeetingRevived = Create(500204, Types.GhostRole, "specterAfterMeetingRevived", false, specterSpawnRate);
 
-        ghostEngineerSpawnRate = Create(500100, Types.GhostRole, Cs(GhostEngineer.color, "GhostEngineerOptions"), rates, null, true);
+        ghostEngineerSpawnRate = CreateRoleOption(500100, Types.GhostRole, Cs(GhostEngineer.color, "GhostEngineerOptions"), rates, RoleId.GhostEngineer, null, true);
 
-        poltergeistSpawnRate = Create(500300, Types.GhostRole, Cs(Poltergeist.color, "PoltergeistOptions"), rates, null, true);
+        poltergeistSpawnRate = CreateRoleOption(500300, Types.GhostRole, Cs(Poltergeist.color, "PoltergeistOptions"), rates, RoleId.Poltergeist, null, true);
         poltergeistCooldown = Create(500301, Types.GhostRole, "poltergeistCooldown", 5f, 2.5f, 60f, 2.5f, poltergeistSpawnRate);
         poltergeistRadius = Create(500302, Types.GhostRole, "poltergeistRadius", 0.75f, 0.5f, 2f, 0.125f, poltergeistSpawnRate, format: "unitMeters");
 

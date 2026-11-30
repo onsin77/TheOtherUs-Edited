@@ -918,6 +918,17 @@ internal class HudManagerUpdatePatch
 
 
 
+    private static void glitchHackUpdate()
+    {
+        if (Glitch.hackTimer <= 0f) return;
+
+        Glitch.hackTimer -= Time.deltaTime;
+        if (Glitch.hackTimer > 0f) return;
+
+        Glitch.hackTimer = 0f;
+        Glitch.hackedTarget = null;
+    }
+
     private static void deputyUpdate()
     {
         if (PlayerControl.LocalPlayer == null || !Sheriff.handcuffedKnows.ContainsKey(PlayerControl.LocalPlayer.PlayerId)) return;
@@ -1815,6 +1826,8 @@ internal class HudManagerUpdatePatch
         prophetUpdate();
         // Deputy
         deputyUpdate();
+        // Glitch
+        glitchHackUpdate();
         // Tracker
         trackerUpdate();
         // Redemptor

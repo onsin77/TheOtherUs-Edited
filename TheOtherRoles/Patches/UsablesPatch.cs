@@ -325,6 +325,8 @@ internal class ReportButtonDoClickPatch
 {
     public static bool Prefix(ReportButton __instance)
     {
+        if (Glitch.IsHacked(PlayerControl.LocalPlayer)) return false;
+
         if (__instance.isActiveAndEnabled && Sheriff.handcuffedPlayers.Contains(PlayerControl.LocalPlayer.PlayerId) &&
             __instance.graphic.color == Palette.EnabledColor) Sheriff.setHandcuffedKnows();
         return !Sheriff.handcuffedKnows.ContainsKey(PlayerControl.LocalPlayer.PlayerId);

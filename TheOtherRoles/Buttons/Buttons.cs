@@ -29,6 +29,7 @@ internal static class HudManagerStartPatch
     public static CustomButton disperserDisperseButton;
     public static CustomButton buttonBarryButton;
     public static CustomButton glitchMimicButton;
+    public static CustomButton glitchHackButton;
     public static CustomButton butcherDissectionButton;
     public static CustomButton camouflagerButton;
     public static CustomButton portalmakerPlacePortalButton;
@@ -152,6 +153,7 @@ internal static class HudManagerStartPatch
         disperserDisperseButton.MaxTimer = 0f;
         buttonBarryButton.MaxTimer = 0f;
         glitchMimicButton.MaxTimer = Glitch.cooldown;
+        glitchHackButton.MaxTimer = Glitch.HackCooldown;
         butcherDissectionButton.MaxTimer = Butcher.dissectionCooldown;
         bomberBombButton.MaxTimer = Bomber.cooldown;
         camouflagerButton.MaxTimer = Camouflager.cooldown;
@@ -251,6 +253,7 @@ internal static class HudManagerStartPatch
         grenadierFlashButton.EffectDuration = Grenadier.duration;
         camouflagerButton.EffectDuration = Camouflager.duration;
         glitchMimicButton.EffectDuration = Glitch.duration;
+        glitchHackButton.EffectDuration = Glitch.HackDuration;
         bomberBombButton.EffectDuration = Bomber.bombDelay + Bomber.bombTimer;
         lightsOutButton.EffectDuration = Trickster.lightsOutDuration;
         arsonistButton.EffectDuration = Arsonist.duration;
@@ -1019,6 +1022,46 @@ internal static class HudManagerStartPatch
                 }
             },
             buttonText: GetString("SampleText")
+        );
+
+        // Glitch hack
+        glitchHackButton = new CustomButton(
+            () =>
+            {
+                if (Glitch.currentTarget == null) return;
+
+                var writer = StartRPC(CustomRPC.GlitchHack);
+                writer.Write(Glitch.currentTarget.PlayerId);
+                writer.EndRPC();
+                RPCProcedure.GlitchHack(Glitch.currentTarget.PlayerId);
+
+            },
+            () => Glitch.Player != null && Glitch.Player == PlayerControl.LocalPlayer && !Glitch.Player.Data.IsDead,
+            () =>
+            {
+                if (!PlayerControl.LocalPlayer.CanMove || isActiveCamoComms || MushroomSabotageActive) return false;
+
+                Glitch.currentTarget = SetTarget();
+                return Glitch.currentTarget != null;
+            },
+            () =>
+            {
+                glitchHackButton.Timer = glitchHackButton.MaxTimer;
+                glitchHackButton.IsEffectActive = false;
+                glitchHackButton.actionButton.cooldownTimerText.color = Palette.EnabledColor;
+                Glitch.currentTarget = null;
+            },
+            Glitch.hackSprite,
+            __instance,
+            __instance.AbilityButton,
+            secondaryAbilityInput.keyCode,
+            true,
+            Glitch.HackDuration,
+            () =>
+            {
+                glitchHackButton.Timer = glitchHackButton.MaxTimer;
+            },
+            buttonText: GetString("HackerText")
         );
 
         // Camouflager camouflage

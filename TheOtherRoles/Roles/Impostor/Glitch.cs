@@ -17,6 +17,15 @@ public static class Glitch
     public static PlayerControl morphTarget;
     public static float morphTimer;
 
+    public static PlayerControl hackedTarget;
+    public static float hackTimer;
+    public static Sprite hackSprite = new ResourceSprite("HackerButton.png");
+    public static Sprite lockSprite = new ResourceSprite("LockedButton.png");
+
+    public static bool IsHacked(PlayerControl p)
+        => p != null && hackedTarget == p && hackTimer > 0f
+           && !p.Data.IsDead && Player != null && !Player.Data.IsDead;
+
     public static void resetMorph()
     {
         morphTarget = null;
@@ -28,6 +37,8 @@ public static class Glitch
     public static void clearAndReload()
     {
         resetMorph();
+        hackedTarget = null;
+        hackTimer = 0f;
         Player = null;
         currentTarget = null;
         sampledTarget = null;

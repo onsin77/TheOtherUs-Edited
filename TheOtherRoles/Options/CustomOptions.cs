@@ -49,6 +49,11 @@ public class CustomOption
     public CustomGameModes GameMode = CustomGameModes.Classic;
 
     public RoleId RoleId;
+
+    public static readonly Dictionary<RoleId, CustomOption> RoleIdOptions = new();
+
+    public static CustomOption GetRoleOption(RoleId roleId) => RoleIdOptions.TryGetValue(roleId, out var opt) ? opt : null;
+
     // Option creation
 
     public CustomOption(int id, CustomOptionType type, string name, object[] selections, object defaultValue,
@@ -82,6 +87,32 @@ public class CustomOption
         string format = "")
     {
         return new CustomOption(id, type, name, selections, "", parent, isHeader, isHidden, onChange, format);
+    }
+
+    public static CustomOption CreateRoleOption(int id, CustomOptionType type, string name, string[] selections,
+        RoleId roleId, CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null,
+        Action<CustomOption> onChange = null, string format = "")
+    {
+        var option = new CustomOption(id, type, name, selections, "", parent, isHeader, isHidden, onChange, format)
+        {
+            RoleId = roleId
+        };
+        RoleIdOptions[roleId] = option;
+        return option;
+    }
+
+    public static CustomOption CreateRoleOption(int id, CustomOptionType type, string name, bool defaultValue,
+        RoleId roleId, CustomOption parent = null, bool isHeader = false, Func<bool> isHidden = null,
+        Action<CustomOption> onChange = null, string format = "")
+    {
+        string[] selections = name.Contains("Options") ? ["ExpandOptions", "CollapseOptions"] : ["optionOff", "optionOn"];
+        var defaultSelection = defaultValue ? selections[1] : selections[0];
+        var option = new CustomOption(id, type, name, selections, defaultSelection, parent, isHeader, isHidden, onChange, format)
+        {
+            RoleId = roleId
+        };
+        RoleIdOptions[roleId] = option;
+        return option;
     }
 
     public static CustomOption Create(int id, CustomOptionType type, string name, string[] selections, int defaultIndex,

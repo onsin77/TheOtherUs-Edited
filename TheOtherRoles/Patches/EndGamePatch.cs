@@ -2,7 +2,6 @@ using AmongUs.GameOptions;
 using System.IO;
 using TheOtherRoles.Attributes;
 using TheOtherRoles.Mode;
-using static TheOtherRoles.Modules.SimpleTable;
 
 namespace TheOtherRoles.Patches;
 
@@ -119,10 +118,10 @@ public class OnGameEndPatch
         ];
 
         var table = new SimpleTable()
-            .AddColumn(alignment: Alignment.Left)
-            .AddColumn(alignment: Alignment.Left)
-            .AddColumn(alignment: Alignment.Left)
-            .AddColumn(alignment: Alignment.Left)
+            .AddColumn(alignment: SimpleTable.Alignment.Left)
+            .AddColumn(alignment: SimpleTable.Alignment.Left)
+            .AddColumn(alignment: SimpleTable.Alignment.Left)
+            .AddColumn(alignment: SimpleTable.Alignment.Left)
             .AddRow();
 
         var AllPlayers = PlayerControl.AllPlayerControls.ToArray();
@@ -502,34 +501,6 @@ public class OnGameEndPatch
             AdditionalTempData.winCondition = WinCondition.LawyerSoloWin;
         }
 
-        // Possible Additional winner: Lawyer
-        if (!lawyerSoloWin && Lawyer.lawyer != null && Lawyer.target != null &&
-            (!Lawyer.target.Data.IsDead || Lawyer.target == Jester.WinnerPlayer) && !Lawyer.notAckedExiled)
-        {
-            PlayerControl winningClient = null;
-            foreach (var winner in winners)
-                if (winner.Data.PlayerName == Lawyer.target.Data.PlayerName) winningClient = winner;
-            if (winningClient != null)
-            {
-                if (!winners.ToArray().Any(x => x.Data.PlayerName == Lawyer.lawyer.Data.PlayerName))
-                {
-                    if (!Lawyer.lawyer.Data.IsDead && Lawyer.stolenWin)
-                    {
-                        // The Lawyer replaces the client's victory
-                        winners.Remove(winningClient);
-                        winners.Add(Lawyer.lawyer);
-                        AdditionalTempData.additionalWinConditions.Add(WinCondition.AdditionalLawyerStolenWin);
-                    }
-                    else
-                    {
-                        // The Lawyer wins with the client
-                        winners.Add(Lawyer.lawyer);
-                        AdditionalTempData.additionalWinConditions.Add(WinCondition.AdditionalLawyerBonusWin);
-                    }
-                }
-            }
-        }
-
         // Possible Additional winner: Pursuer
         if (Pursuer.Player != null && Pursuer.Player.Any(p => !p.Data.IsDead) && !Lawyer.notAckedExiled && !isPursurerLose)
         {
@@ -588,6 +559,34 @@ public class OnGameEndPatch
                 }
                 winners.Add(BandLeader.Player);
                 AdditionalTempData.winCondition = WinCondition.BandLeaderWin;
+            }
+        }
+
+        // Possible Additional winner: Lawyer
+        if (!lawyerSoloWin && Lawyer.lawyer != null && Lawyer.target != null &&
+            (!Lawyer.target.Data.IsDead || Lawyer.target == Jester.WinnerPlayer) && !Lawyer.notAckedExiled)
+        {
+            PlayerControl winningClient = null;
+            foreach (var winner in winners)
+                if (winner.Data.PlayerName == Lawyer.target.Data.PlayerName) winningClient = winner;
+            if (winningClient != null)
+            {
+                if (!winners.ToArray().Any(x => x.Data.PlayerName == Lawyer.lawyer.Data.PlayerName))
+                {
+                    if (!Lawyer.lawyer.Data.IsDead && Lawyer.stolenWin)
+                    {
+                        // The Lawyer replaces the client's victory
+                        winners.Remove(winningClient);
+                        winners.Add(Lawyer.lawyer);
+                        AdditionalTempData.additionalWinConditions.Add(WinCondition.AdditionalLawyerStolenWin);
+                    }
+                    else
+                    {
+                        // The Lawyer wins with the client
+                        winners.Add(Lawyer.lawyer);
+                        AdditionalTempData.additionalWinConditions.Add(WinCondition.AdditionalLawyerBonusWin);
+                    }
+                }
             }
         }
 
